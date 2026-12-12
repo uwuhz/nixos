@@ -37,16 +37,18 @@
   zramSwap.enable = true;
 
   # 镜像源配置
-  nix.settings = {
+    nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     substituters = [
-      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-      "https://cache.nixos.org/"
+      "https://mirrors.ustc.edu.cn/nix-channels/store"     # 中科大源（优先）
+      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store" # 清华源（备用）
+      "https://cache.nixos.org"                            # 官方源（兜底）
     ];
     trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
     ];
-  };
+  }; 
+
   nixpkgs.config.allowUnfree = true;
 
   # 显卡配置
@@ -70,6 +72,33 @@
 
   # 桌面环境与输入法
   programs.niri.enable = true;
+  
+  # --- 配置图形登录界面 (greetd) ---
+  services.greetd = {
+    enable = true;
+    settings = {
+      # 默认会话：使用 tuigreet 作为图形登录界面
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --cmd niri-session";
+        user = "greeter";
+    };
+   };
+  };
+
+  # 启用 Clash Verge 服务
+  programs.clash-verge = {
+    enable = true;
+    serviceMode = true; # 必须开启服务模式，为 TUN 模式提供必要的权限
+    tunMode = true;     # 启用 TUN 模式（透明代理），按需开启
+    autoStart = false;   # 开机自启
+  };
+ 
+  networking.firewall = {
+  trustedInterfaces = [ "Mihomo" ]; # 信任 Clash 的虚拟网卡
+  extraReversePathFilterRules = ''
+    iifname { "Mihomo" } accept comment "trusted interface"
+  '';
+};  
 
   i18n.inputMethod = {
     type = "fcitx5";
@@ -86,6 +115,7 @@
   environment.systemPackages = with pkgs; [
     networkmanager
     nano
+    tuigreet    
   ];
 
   system.stateVersion = "26.11";

@@ -16,6 +16,9 @@
 
   xdg.configFile."niri/config.kdl".text = ''
     spawn-at-startup "fcitx5" "-d"
+    
+    # 启动 Noctalia
+    spawn-at-startup "noctalia"
 
     input {
         keyboard {
@@ -31,6 +34,20 @@
         Mod+Shift+E { quit; }
     }
   '';
+
+     # --- 配置 Noctalia 自启动 ---
+  systemd.user.services.noctalia = {
+    Unit = {
+      Description = "Noctalia Shell";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.noctalia}/bin/noctalia";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  }; 
   
     # 声明式管理 Git 配置（替换成你的名字和邮箱）
   programs.git = {
