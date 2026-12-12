@@ -1,4 +1,4 @@
- { pkgs, ... }: {
+{ pkgs, ... }: {
   home.username = "user";
   home.homeDirectory = "/home/user";
   home.stateVersion = "26.11";
@@ -52,6 +52,12 @@
     firefox
     vlc
     splayer-next
+
+
+
+    noto-fonts-cjk-sans  # 谷歌思源黑体（解决中文乱码）
+    noto-fonts-color-emoji     # Emoji 表情支持
+    (nerd-fonts.jetbrains-mono) # 带图标的终端字体，很好用
   ];
 
   
