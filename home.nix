@@ -1,0 +1,34 @@
+{ pkgs, ... }: {
+  home.username = "user";
+  home.homeDirectory = "/home/user";
+  home.stateVersion = "26.11";
+
+  home.sessionVariables = {
+    XMODIFIERS = "@im=fcitx";
+    SDL_IM_MODULE = "fcitx";
+  };
+
+  home.language = {
+    base = "zh_CN.UTF-8";
+    messages = "zh_CN.UTF-8";
+    ctype = "zh_CN.UTF-8";
+  };
+
+  xdg.configFile."niri/config.kdl".text = ''
+    spawn-at-startup "fcitx5" "-d"
+
+    input {
+        keyboard {
+            xkb {
+                layout "us"
+            }
+        }
+    }
+
+    binds {
+        Mod+Return { spawn "alacritty"; }
+        Mod+D { spawn "fuzzel"; }
+        Mod+Shift+E { quit; }
+    }
+  '';
+}
