@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+ { pkgs, ... }: {
   home.username = "user";
   home.homeDirectory = "/home/user";
   home.stateVersion = "26.11";
@@ -31,4 +31,28 @@
         Mod+Shift+E { quit; }
     }
   '';
+  
+    # 声明式管理 Git 配置（替换成你的名字和邮箱）
+  programs.git = {
+  enable = true;
+  settings.user = {
+    name = "zw";
+    email = "350775536@qq.com";
+  };
+};
+ 
+  home.packages = with pkgs; [
+    btop
+    git
+    alacritty
+    fuzzel
+    fastfetch
+    yazi
+    thunar
+    firefox
+    vlc
+    splayer-next
+  ];
+
+  
 }

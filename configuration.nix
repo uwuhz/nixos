@@ -84,14 +84,8 @@
   };
 
   environment.systemPackages = with pkgs; [
-    vim
-    wget
-    git
     networkmanager
-    alacritty
-    fuzzel
-    firefox
-    fastfetch
+    nano
   ];
 
   system.stateVersion = "26.11";
