@@ -1,15 +1,16 @@
 { config, pkgs, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
-
+  # ============ 1. 启动与引导 ============
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 10;
 
+  # ============ 2. 网络与主机名 ============
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
+  # ============ 3. 时区与语言 ============
   time.timeZone = "Asia/Shanghai";
   i18n.defaultLocale = "zh_CN.UTF-8";
   i18n.supportedLocales = [
@@ -28,40 +29,55 @@
     LC_TIME = "zh_CN.UTF-8";
   };
 
+  # ============ 4. 用户与系统基础 ============
   users.users.user = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
-    password = "zzz";
   };
 
-  zramSwap.enable = true;
+  zramSwap.enable = true; # 内存压缩
 
-  # 镜像源配置
-    nix.settings = {
+  # ============ 5. Nix 守护进程与镜像源 ============
+  nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     substituters = [
-      "https://mirrors.ustc.edu.cn/nix-channels/store"     # 中科大源（优先）
+      "https://mirrors.ustc.edu.cn/nix-channels/store"         # 中科大源（优先）
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store" # 清华源（备用）
-      "https://cache.nixos.org"                            # 官方源（兜底）
+      "https://cache.nixos.org"                                # 官方源（兜底）
     ];
+    trusted-users = [ "user" ];
     trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
     ];
-  }; 
+  };
 
   nixpkgs.config.allowUnfree = true;
 
-  # 显卡配置
-  hardware.graphics.enable = true;
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia = {
-    modesetting.enable = true;
-    open = false;
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+  # ============ 6. 硬件与显卡 ============
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+    extraPackages = with pkgs; [ nvidia-vaapi-driver ];
   };
 
-  # 音频配置（使用 PipeWire 替代 PulseAudio）
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = false;                       # Pascal（1080Ti）必须使用闭源内核模块
+    nvidiaSettings = true;
+    hardware.nvidia = {
+      branch = "legacy_580";            # 1080Ti 锁定 580 驱动
+    boot.kernelParams = [ "nvidia-drm.modeset=1" ];
+  };
+
+  # NVIDIA VA-API（主要用于 Firefox 硬件解码）                                  
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "nvidia";
+    MOZ_DISABLE_RDD_SANDBOX = "1";      # Firefox 使用 nvidia-vaapi-driver 所必需
+  };  
+
+  # ============ 7. 音频系统 (PipeWire) ============
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -70,36 +86,28 @@
     pulse.enable = true;
   };
 
-  # 桌面环境与输入法
+  # ============ 8. 桌面环境与登录 ============
   programs.niri.enable = true;
+  programs.xwayland.enable = true;
+
+  # 启用 Noctalia Greeter 图形登录界面
+services.displayManager.noctalia-greeter = {
+  enable = true;
   
-  # --- 配置图形登录界面 (greetd) ---
-  services.greetd = {
-    enable = true;
-    settings = {
-      # 默认会话：使用 tuigreet 作为图形登录界面
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --asterisks --cmd niri-session";
-        user = "greeter";
-    };
-   };
+  # 关键配置：光标主题
+  cursorTheme = {
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Ice";
   };
 
-  # 启用 Clash Verge 服务
-  programs.clash-verge = {
-    enable = true;
-    serviceMode = true; # 必须开启服务模式，为 TUN 模式提供必要的权限
-    tunMode = true;     # 启用 TUN 模式（透明代理），按需开启
-    autoStart = false;   # 开机自启
+  # 可选：设置默认键盘布局和光标大小
+  settings = {
+    cursor.size = 24;
+    keyboard.layout = "us";
   };
- 
-  networking.firewall = {
-  trustedInterfaces = [ "Mihomo" ]; # 信任 Clash 的虚拟网卡
-  extraReversePathFilterRules = ''
-    iifname { "Mihomo" } accept comment "trusted interface"
-  '';
-};  
+};
 
+  # 输入法
   i18n.inputMethod = {
     type = "fcitx5";
     enable = true;
@@ -112,11 +120,43 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    networkmanager
-    nano
-    tuigreet    
-  ];
+  # ============ 9. 代理工具 (Clash Verge) ============
+  programs.clash-verge = {
+    enable = true;
+    serviceMode = true;                  # Service Mode 已包含 TUN 所需能力
+    autoStart = false;
+  };
 
+  # ============ 10. 磁盘挂载与自动挂载 ============
+ 
+  # 启用后台服务，以便文件管理器识别和挂载磁盘
+  services.gvfs.enable = true;      # 虚拟文件系统支持
+  services.udisks2.enable = true;   # 磁盘设备交互服务
+
+  fileSystems."/mnt/fedora" = {
+    device = "/dev/disk/by-uuid/66271bdb-4b3e-4a88-8093-c309a155b8be";
+    fsType = "btrfs";
+    options = [ "defaults" "nofail" "x-gvfs-show" ];
+  };
+
+  fileSystems."/mnt/data1" = {
+    device = "/dev/disk/by-uuid/05f970c5-9eda-48c6-b29a-38850eece9a8";
+    fsType = "ext4";
+    options = [ "defaults" "nofail" "x-gvfs-show" ];
+  };
+
+  fileSystems."/mnt/data2" = {
+    device = "/dev/disk/by-uuid/9ecf3105-2f63-490b-b1b5-655d22b5b5fb";
+    fsType = "ext4";
+    options = [ "defaults" "nofail" "x-gvfs-show" ];
+  };
+}  
+
+  # ============ 11. 系统级软件包 ============
+  environment.systemPackages = with pkgs; [
+    nano
+  ];
+  
+  # ============ 12. 系统状态版本 ============
   system.stateVersion = "26.11";
 }
