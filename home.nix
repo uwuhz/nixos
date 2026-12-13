@@ -50,7 +50,6 @@
       name = "btop";
       genericName = "System Monitor";
       exec = "alacritty -e btop";
-      tryExec = "btop";
       icon = "btop";
       terminal = false;
       categories = [ "System" "Monitor" ];
@@ -60,7 +59,6 @@
       name = "Yazi";
       genericName = "File Manager";
       exec = "alacritty -e yazi %f";
-      tryExec = "yazi";
       icon = "yazi";
       terminal = false;
       categories = [ "System" "FileManager" "FileTools" "ConsoleOnly" ];

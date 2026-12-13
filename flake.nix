@@ -11,6 +11,7 @@
   };
 
   inputs = {
+    # 使用代理加速拉取 nixpkgs 和 home-manager
     nixpkgs.url = "https://gh-proxy.com/https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
 
     home-manager = {
@@ -18,22 +19,25 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # 可选：如果你要使用 Noctalia 的 Home Manager 模块或 Cachix 缓存
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    # 启用 Noctalia，因为你在 configuration.nix 中使用了它的 greeter
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
-      specialArgs = { inherit inputs; };  # 推荐：让模块能访问 inputs
+      specialArgs = { inherit inputs; };  # 让所有模块都能访问 inputs
 
       modules = [
         ./configuration.nix
-        ./hardware-configuration.nix   # 显式列出，更清晰
+        ./hardware-configuration.nix
+
+        # 引入 Noctalia 的 NixOS 模块，让 services.displayManager.noctalia-greeter 生效
+        inputs.noctalia.nixosModules.default
 
         home-manager.nixosModules.home-manager
         {
@@ -42,8 +46,8 @@
             useUserPackages = true;
             users.user = import ./home.nix;
 
-            # 如果启用了 noctalia input，并想使用它的 HM 模块：
-            # sharedModules = [ inputs.noctalia.homeModules.default ];
+            # 引入 Noctalia 的 Home Manager 模块（用于在 home.nix 中配置相关设置）
+            sharedModules = [ inputs.noctalia.homeModules.default ];
           };
         }
       ];

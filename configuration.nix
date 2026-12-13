@@ -66,11 +66,11 @@
     modesetting.enable = true;
     open = false;                       # Pascal（1080Ti）必须使用闭源内核模块
     nvidiaSettings = true;
-    hardware.nvidia = {
-      branch = "legacy_580";            # 1080Ti 锁定 580 驱动
-    boot.kernelParams = [ "nvidia-drm.modeset=1" ];
+    branch = "legacy_580";            # 1080Ti 锁定 580 驱动
   };
 
+  boot.kernelParams = [ "nvidia-drm.modeset=1" ];
+    
   # NVIDIA VA-API（主要用于 Firefox 硬件解码）                                  
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "nvidia";
@@ -91,21 +91,17 @@
   programs.xwayland.enable = true;
 
   # 启用 Noctalia Greeter 图形登录界面
-services.displayManager.noctalia-greeter = {
-  enable = true;
-  
-  # 关键配置：光标主题
-  cursorTheme = {
-    package = pkgs.bibata-cursors;
-    name = "Bibata-Modern-Ice";
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    cursorTheme = {   
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Ice";
+    };
+    settings = {
+      cursor.size = 24;
+      keyboard.layout = "us";
+    };
   };
-
-  # 可选：设置默认键盘布局和光标大小
-  settings = {
-    cursor.size = 24;
-    keyboard.layout = "us";
-  };
-};
 
   # 输入法
   i18n.inputMethod = {
@@ -150,7 +146,6 @@ services.displayManager.noctalia-greeter = {
     fsType = "ext4";
     options = [ "defaults" "nofail" "x-gvfs-show" ];
   };
-}  
 
   # ============ 11. 系统级软件包 ============
   environment.systemPackages = with pkgs; [
