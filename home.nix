@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{config, pkgs, ... }:
 
 {
   # ==========================================
@@ -94,7 +94,7 @@
     genericName = "网易云音乐";
     comment = "终端网易云音乐播放器";
     exec = "${pkgs.kitty}/bin/kitty -e ${pkgs.go-musicfox}/bin/musicfox";
-    icon = “netease-cloud-music";
+    icon = "netease-cloud-music";
     terminal = false;
     categories = [
       "AudioVideo"
@@ -180,8 +180,8 @@
         height = 26;
         preserveAspectRatio = true;
         padding = { top = 1; right = 4; };
-        };
-      };  
+      };
+        
      display = {
         separator = "  ";
         key.width = 6;
