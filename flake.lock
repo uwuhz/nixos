@@ -7,8 +7,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1797319809,
-        "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "type": "tarball",
         "url": "https://gh-proxy.com/https://github.com/nix-community/home-manager/archive/master.tar.gz"
       },
@@ -19,8 +19,8 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "type": "tarball",
         "url": "https://gh-proxy.com/https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz"
       },
@@ -36,11 +36,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797266745,
-        "narHash": "sha256-NZYIlTZcO6xKtGzzVaUQIg4oS7UyZ+aA7Yf1aXy9p50=",
+        "lastModified": 1797373708,
+        "narHash": "sha256-eURcGtdnj8YLVGjoB5orWZ8SoG6FuAKyuvsUfB+itVg=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "ff89abd23aac80dfcfb2526b8741d066259fb17e",
+        "rev": "2620481879140a3346a0228abbf736feb42ec338",
         "type": "github"
       },
       "original": {

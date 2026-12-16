@@ -60,7 +60,7 @@
 
     // 快捷键绑定
     binds {
-        // 打开 Kitty 终端
+        // 打开kitty 终端
         Mod+Return { spawn "kitty"; }
 
         // 打开或关闭 Noctalia 启动器
@@ -88,20 +88,6 @@
   # 5. 桌面应用与文件关联
   # ==========================================
 
-  # MusicFox 桌面启动项
-  xdg.desktopEntries.musicfox = {
-    name = "MusicFox";
-    genericName = "网易云音乐";
-    comment = "终端网易云音乐播放器";
-    exec = "${pkgs.kitty}/bin/kitty -e ${pkgs.go-musicfox}/bin/musicfox";
-    icon = "netease-cloud-music";
-    terminal = false;
-    categories = [
-      "AudioVideo"
-      "Player"
-    ];
-  };
-
   # 文件默认打开方式
   xdg.mimeApps = {
     enable = true;
@@ -113,8 +99,6 @@
   # 允许 Home Manager 覆盖已有配置文件
   xdg.configFile = {
     "mimeapps.list".force = true;
-    "fastfetch/config.jsonc".force = true;
-    "kitty/kitty.conf".force = true;
   };
 
 
@@ -157,8 +141,13 @@
       name = "JetBrainsMono Nerd Font";
       size = 12;
     };
-  };
 
+    settings = {
+      background_opacity = "0.75";   # 数值范围 0.0 ~ 1.0，1.0 为完全不透明
+      dynamic_background_opacity = true;  # 允许运行时动态调整透明度（如用快捷键）[reference:1]
+      background_blur = 5;          # 可选：背景模糊效果（部分合成器支持）[reference:2] 
+    };
+  };
 
   # ==========================================
   # 8. Fastfetch 系统信息
@@ -174,55 +163,69 @@
     enable = true;
     settings = {
       logo = {
-        type = "kitty";
-        source = "${config.xdg.configHome}/fastfetch/logo.png";
-        width = 38;
-        height = 26;
-        preserveAspectRatio = true;
-        padding = { top = 1; right = 4; };
+        type = "kitty-direct";
+        source = "~/.config/fastfetch/logo.png";
+        width = 36;
+        height = 18;
+        padding = { top = 1; left =2; right = 4; };
       };
         
      display = {
         separator = "  ";
-        key.width = 6;
-
+        key.width = 10;
         color = {
-          keys = "#d3869b";
-          output = "#ebdbb2";
-          title = "#d3869b";
+          keys = "magenta";
+          output = "white";
+          title = "cyan";
         };
       };
 
       modules = [
-        # 第一组
-      { type = "os";       key = "│ OS";  format = "{name} {version} ({arch})"; }
-      { type = "kernel";   key = "├ KER"; format = "{release}"; }
-      { type = "packages"; key = "├ PAK"; format = "{all}"; }
-      { type = "title";    key = "└ USR"; format = "{user}@{hostname}"; }
-      "break"
+        { type = "os";       key = "OS";    format = "{name} {version} ({codename}) {arch}"; }
+        { type = "kernel";   key = "├ KER"; format = "{sysname}{release}"; }
+        { type = "packages"; key = "├ PAK"; format = "{all}"; }
+        { type = "title";    key = "└ USR"; format = "{user-name}@{host-name}"; }
 
-      # 第二组
-      { type = "wm";           key = "│ WM";  format = "{name} {version} ({protocol})"; }
-      { type = "shell";        key = "├ SHE"; format = "{name} {version}"; }
-      { type = "terminal";     key = "├ TER"; format = "{name} {version}"; }
-      { type = "terminalfont"; key = "└ TFO"; format = "{name} ({size})"; }
-      "break"
+        "break"
 
-      # 第三组
-      { type = "host";   key = "│ PC";  format = "{name} ({version})"; }
-      { type = "cpu";    key = "├ CPU"; format = "{name} ({cores}) @ {freq}"; }
-      { type = "memory"; key = "├ MEM"; format = "{used} / {total} ({percentage})"; }
-      { type = "swap";   key = "├ SWP"; format = "{used} / {total} ({percentage})"; }
-      { type = "gpu";    key = "├ GPU"; format = "{name}"; }
-      { type = "monitor";key = "├ MON"; format = "{name} {width}x{height}@{refreshRate}"; }
-      { type = "disk";   key = "└ DIS"; format = "{filesystem} {used} / {total} ({percentage}) - {mountpoint}"; }
+        { type = "wm";           key = "WM";    format = "{pretty-name} {version} ({protocol})"; }
+        { type = "shell";        key = "├ SHE"; format = "{pretty-name} {version}"; }
+        { type = "terminal";     key = "├ TER"; format = "{pretty-name} {version}"; }
+        { type = "terminalfont"; key = "└ TFO"; format = "{name} ({size}pt)"; }
 
-      "break"
-      "colors"
-    ];
+        "break"
+
+        { type = "host";   key = "PC";    format = "{name} ({version})"; }
+        { type = "cpu";    key = "├ CPU"; format = "{name} ({cores-logical}) @ {freq-max}"; }
+        { type = "memory"; key = "├ MEM"; format = "{used} / {total} ({percentage})"; }
+        { type = "swap";   key = "├ SWP"; format = "{used} / {total} ({percentage})"; }
+
+        { type = "gpu"; key = "├ GPU"; format = "{name}"; }
+        
+        { type = "display"; key = "├ MON"; format = "{name} {width}x{height}@{refresh-rate}"; }
+
+        {
+          type = "disk";
+          key = "├ DIS";
+          folders = "/";
+          format = "{size-used} / {size-total} ({size-percentage}) - {filesystem}";
+        }
+        {
+          type = "disk";
+          key = "└ DIS";
+          folders = "/mnt/fedora";
+          format = "{size-used} / {size-total} ({size-percentage}) - {filesystem}";
+        }
+
+        "break"
+        {
+          type = "colors";
+          key = "";
+          symbol = "block";
+        }
+      ];
+    };
   };
-};
-
 
   # ==========================================
   # 9. 用户级软件包
@@ -239,7 +242,7 @@
     mousepad
     firefox
     vlc
-    go-musicfox
+    splayer-next
     telegram-desktop
     qbittorrent
     onlyoffice-desktopeditors
@@ -250,6 +253,14 @@
     nerd-fonts.jetbrains-mono
   ];
 
+   fonts.fontconfig = {
+      enable = true;
+      defaultFonts = {
+        sansSerif = [ "Noto Sans CJK SC" "JetBrainsMono Nerd Font" ];
+        monospace = [ "JetBrainsMono Nerd Font" ];
+        emoji = [ "Noto Color Emoji" ];
+      };
+    };  
   
   # ==========================================
   # 10. 外部设备自动挂载
