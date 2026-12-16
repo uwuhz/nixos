@@ -69,10 +69,10 @@
     branch = "legacy_580";            # 1080Ti 锁定 580 驱动
   };
 
-  boot.kernelParams = [ "nvidia-drm.modeset=1" ];
-    
+  boot.kernelParams = [ "nvidia-drm.modeset=1" "quiet" "udev_log_level=3" ];
+      
   # NVIDIA VA-API（主要用于 Firefox 硬件解码）                                  
-  environment.sessionVariables = {
+  environment.variables = {
     LIBVA_DRIVER_NAME = "nvidia";
     MOZ_DISABLE_RDD_SANDBOX = "1";      # Firefox 使用 nvidia-vaapi-driver 所必需
   };  
@@ -129,10 +129,19 @@
   services.gvfs.enable = true;      # 虚拟文件系统支持
   services.udisks2.enable = true;   # 磁盘设备交互服务
 
+  # 启用每周一次的 SSD TRIM
+  services.fstrim.enable = true;  # NixOS 默认已启用，但明确写出更清晰
+
+  # （可选）自定义 TRIM 的执行周期
+  services.fstrim.interval = "weekly"; # 默认值即为 "weekly"
+
+  # 系统盘（NVMe SSD）：启用 noatime 减少写入，并确保定时 TRIM
+  fileSystems."/".options = [ "defaults" "noatime" ];
+  
   fileSystems."/mnt/fedora" = {
     device = "/dev/disk/by-uuid/66271bdb-4b3e-4a88-8093-c309a155b8be";
     fsType = "btrfs";
-    options = [ "defaults" "nofail" "x-gvfs-show" ];
+    options = [ "defaults" "nofail" "x-gvfs-show" "noatime" ];
   };
 
   fileSystems."/mnt/data1" = {
@@ -151,7 +160,16 @@
   environment.systemPackages = with pkgs; [
     nano
   ];
-  
+
+  # configuration.nix
+  services.linyaps.enable = true;
+
+  programs.steam = {
+  enable = true;
+  remotePlay.openFirewall = true; # 按需开启
+  dedicatedServer.openFirewall = true; # 按需开启
+};
+    
   # ============ 12. 系统状态版本 ============
   system.stateVersion = "26.11";
 }
