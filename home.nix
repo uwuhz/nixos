@@ -24,6 +24,8 @@
     # Fcitx5 输入法环境变量
     XMODIFIERS = "@im=fcitx";
     SDL_IM_MODULE = "fcitx";
+    GTK_IM_MODULE = "fcitx";
+    QT_IM_MODULE = "fcitx";
   };
 
 
@@ -139,7 +141,7 @@
     enable = true;
     font = {
       name = "JetBrainsMono Nerd Font";
-      size = 12;
+      size = 13.5;
     };
 
     settings = {
@@ -161,13 +163,14 @@
 
   programs.fastfetch = {
     enable = true;
+   
     settings = {
       logo = {
         type = "kitty-direct";
         source = "~/.config/fastfetch/logo.png";
         width = 36;
         height = 18;
-        padding = { top = 1; left =2; right = 4; };
+        padding = { top = 1; left =2; right = 5; };
       };
         
      display = {
@@ -181,43 +184,131 @@
       };
 
       modules = [
-        { type = "os";       key = "OS";    format = "{name} {version} ({codename}) {arch}"; }
-        { type = "kernel";   key = "├ KER"; format = "{sysname}{release}"; }
-        { type = "packages"; key = "├ PAK"; format = "{all}"; }
-        { type = "title";    key = "└ USR"; format = "{user-name}@{host-name}"; }
+        {
+          type = "os";
+          key = "  OS";
+          format = "{name} {version} ({codename}) {arch}";
+        }
+        {
+          type = "kernel";
+          key = "├  KER";
+          format = "{sysname} {release}";
+        }
+        {
+          type = "packages";
+          key = "├ 󰏖 PAK";
+          format = "{all}";
+        }
+        {
+          type = "title";
+          key = "└  USR";
+          format = "{user-name}@{host-name}";
+        }
 
         "break"
 
-        { type = "wm";           key = "WM";    format = "{pretty-name} {version} ({protocol})"; }
-        { type = "shell";        key = "├ SHE"; format = "{pretty-name} {version}"; }
-        { type = "terminal";     key = "├ TER"; format = "{pretty-name} {version}"; }
-        { type = "terminalfont"; key = "└ TFO"; format = "{name} ({size}pt)"; }
+        # --------------------------
+        # 桌面环境
+        # --------------------------
+        {
+          type = "wm";
+          key = "WM";
+          keycolor = "yellow";
+          outputcolor = "yellow";
+          format = "{pretty-name} {version} ({protocol})";
+        }
+        {
+          type = "shell";
+          key = "├ 󰆍 SHE";
+          keyColor = "yellow";
+          outputColor = "yellow";
+
+          format = "{pretty-name} {version}";
+        }
+        {
+          type = "terminal";
+          key = "├  TER";
+          keyColor = "yellow";
+          outputColor = "yellow";
+          format = "{pretty-name} {version}";
+        }
+        {
+          type = "terminalfont";
+          key = "└ 󰛖 TFO";
+          keyColor = "yellow";
+          outputColor = "yellow";
+          format = "{name} ({size}pt)";
+        }
 
         "break"
 
-        { type = "host";   key = "PC";    format = "{name} ({version})"; }
-        { type = "cpu";    key = "├ CPU"; format = "{name} ({cores-logical}) @ {freq-max}"; }
-        { type = "memory"; key = "├ MEM"; format = "{used} / {total} ({percentage})"; }
-        { type = "swap";   key = "├ SWP"; format = "{used} / {total} ({percentage})"; }
-
-        { type = "gpu"; key = "├ GPU"; format = "{name}"; }
-        
-        { type = "display"; key = "├ MON"; format = "{name} {width}x{height}@{refresh-rate}"; }
-
+        # --------------------------
+        # 硬件信息
+        # --------------------------
+        {
+          type = "host";
+          key = "PC";
+          keyColor = "#F28AB2";
+          outputColor = "#F28AB2";
+          format = "{name} ({version})";
+        }
+        {
+          type = "cpu";
+          key = "├ 󰻠 CPU";
+          keyColor = "#F28AB2";
+          outputColor = "#F28AB2";
+          format = "{name} ({cores-logical}) @ {freq-max}";
+        }
+        {
+          type = "memory";
+          key = "├ 󰍛 MEM";
+          keyColor = "#F28AB2";
+          outputColor = "#F28AB2";
+          format = "{used} / {total} ({percentage})";
+        }
+        {
+          type = "swap";
+          key = "├ 󰓡 SWP";
+          keyColor = "#F28AB2";
+          outputColor = "#F28AB2";
+          format = "{used} / {total} ({percentage})";
+        }
+        {
+          type = "gpu";
+          key = "├ 󰢮 GPU";
+          keyColor = "#F28AB2";
+          outputColor = "#F28AB2";
+          format = "{name}";
+        }
+        {
+          type = "display";
+          key = "├ 󰍹 MON";
+          keyColor = "#F28AB2";
+          outputColor = "#F28AB2";
+          format = "{name} {width}x{height}@{refresh-rate}";
+        }
         {
           type = "disk";
-          key = "├ DIS";
+          key = "├ 󰋊 DIS";
+          keyColor = "#F28AB2";
+          outputColor = "#F28AB2";
           folders = "/";
           format = "{size-used} / {size-total} ({size-percentage}) - {filesystem}";
         }
         {
           type = "disk";
-          key = "└ DIS";
+          key = "└ 󰋊 DIS";
+          keyColor = "#F28AB2";
+          outputColor = "#F28AB2";
           folders = "/mnt/fedora";
           format = "{size-used} / {size-total} ({size-percentage}) - {filesystem}";
         }
 
         "break"
+
+        # --------------------------
+        # 终端色板
+        # --------------------------
         {
           type = "colors";
           key = "";
