@@ -60,19 +60,93 @@
         }
     }
 
+    // 所有窗口透明度
+    window-rule {
+        opacity 0.92
+    }
+
     // 快捷键绑定
     binds {
-        // 打开kitty 终端
+        // 快捷键概览
+        Mod+Shift+Slash { show-hotkey-overlay; }
+
+        // 退出 Niri
+        Mod+Shift+E { quit; }
+
+        // 关闭窗口
+        Mod+Q { close-window; }
+
+        // 焦点切换列
+        Mod+Left  { focus-column-left; }
+        Mod+Right { focus-column-right; }
+
+        // 移动列
+        Mod+Ctrl+Left  { move-column-left; }
+        Mod+Ctrl+Right { move-column-right; }
+
+        // 切换工作区
+        Mod+Page_Down { focus-workspace-down; }
+        Mod+Page_Up   { focus-workspace-up; }
+
+        // 移动列到工作区
+        Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+        Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+
+        // 切换列预设宽度
+        Mod+R { switch-preset-column-width; }
+
+        // 最大化列/窗口
+        Mod+F { maximize-column; }
+
+        // 窗口靠左 / 靠右（consume / expel）
+        Mod+BracketLeft  { consume-or-expel-window-left; }
+        Mod+BracketRight { consume-or-expel-window-right; }
+
+        // 切换浮动/平铺
+        Mod+V       { toggle-window-floating; }
+        Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+        // 窗口概览
+        Mod+O { toggle-overview; }
+
+        // 打开kitty 
         Mod+Return { spawn "kitty"; }
+
+        // 打开yazi
+        Mod+T { spawn "kitty" "yazi"; }
+
+        // 打开Firefox
+        Mod+M {
+            spawn "firefox";
+        }
 
         // 打开或关闭 Noctalia 启动器
         Mod+D {
             spawn "noctalia" "msg" "panel-toggle" "launcher";
         }
 
-        // 退出 Niri
-        Mod+Shift+E { quit; }
+        // 全屏窗口
+        Mod+Shift+F { fullscreen-window; }
 
+        // 列居中
+        Mod+C { center-column; }
+
+        // Noctalia 控制中心
+        Mod+S {
+            spawn "noctalia" "msg" "panel-toggle" "control-center";
+        }
+
+        // 打开或关闭 Noctalia 壁纸选择器
+        Mod+W {
+        spawn-sh "noctalia msg panel-toggle wallpaper";
+        }
+
+        // 锁屏
+        Mod+Alt+L { spawn "loginctl" "lock-session"; }
+
+        // 切换快捷键抑制
+        Mod+Escape { toggle-keyboard-shortcuts-inhibit; }
+            
         // 区域截图
         Mod+Shift+S hotkey-overlay-title="Region Screenshot" {
             spawn "noctalia" "msg" "screenshot-region";
@@ -122,7 +196,10 @@
   # ==========================================
 
   # Noctalia 桌面 shell
-  programs.noctalia.enable = true;
+  programs.noctalia = {
+    enable = true;
+    settings = ./noctalia/config.toml;
+  };
 
   # OBS Studio
   programs.obs-studio.enable = true;
@@ -134,6 +211,11 @@
       isDefault = true;
       withExternalGnupg = true;
     };
+  };
+  
+  # cava
+  programs.cava = {
+    enable = true;
   };
 
   # Kitty 终端
@@ -178,7 +260,7 @@
         key.width = 10;
         color = {
           keys = "magenta";
-          output = "white";
+          output = "yellow";
           title = "cyan";
         };
       };
@@ -187,21 +269,29 @@
         {
           type = "os";
           key = "  OS";
+          keyColor = "magenta";
+          outputColor = "magenta";
           format = "{name} {version} ({codename}) {arch}";
         }
         {
           type = "kernel";
           key = "├  KER";
+          keyColor = "magenta";
+          outputColor = "magenta";
           format = "{sysname} {release}";
         }
         {
           type = "packages";
           key = "├ 󰏖 PAK";
+          keyColor = "magenta";
+          outputColor = "magenta";
           format = "{all}";
         }
         {
           type = "title";
           key = "└  USR";
+          keyColor = "magenta";
+          outputColor = "magenta";
           format = "{user-name}@{host-name}";
         }
 
@@ -213,8 +303,8 @@
         {
           type = "wm";
           key = "WM";
-          keycolor = "yellow";
-          outputcolor = "yellow";
+          keyColor = "yellow";
+          outputColor = "yellow";
           format = "{pretty-name} {version} ({protocol})";
         }
         {
@@ -248,62 +338,48 @@
         {
           type = "host";
           key = "PC";
-          keyColor = "#F28AB2";
-          outputColor = "#F28AB2";
+          keyColor = "cyan";
+          outputColor = "cyan";
           format = "{name} ({version})";
         }
         {
           type = "cpu";
           key = "├ 󰻠 CPU";
-          keyColor = "#F28AB2";
-          outputColor = "#F28AB2";
+          keyColor = "cyan";
+          outputColor = "cyan";
           format = "{name} ({cores-logical}) @ {freq-max}";
         }
         {
           type = "memory";
           key = "├ 󰍛 MEM";
-          keyColor = "#F28AB2";
-          outputColor = "#F28AB2";
+          keyColor = "cyan";
+          outputColor = "cyan";
           format = "{used} / {total} ({percentage})";
         }
-        {
-          type = "swap";
-          key = "├ 󰓡 SWP";
-          keyColor = "#F28AB2";
-          outputColor = "#F28AB2";
-          format = "{used} / {total} ({percentage})";
-        }
+        
         {
           type = "gpu";
           key = "├ 󰢮 GPU";
-          keyColor = "#F28AB2";
-          outputColor = "#F28AB2";
+          keyColor = "cyan";
+          outputColor = "cyan";
           format = "{name}";
         }
         {
           type = "display";
           key = "├ 󰍹 MON";
-          keyColor = "#F28AB2";
-          outputColor = "#F28AB2";
+          keyColor = "cyan";
+          outputColor = "cyan";
           format = "{name} {width}x{height}@{refresh-rate}";
         }
         {
           type = "disk";
           key = "├ 󰋊 DIS";
-          keyColor = "#F28AB2";
-          outputColor = "#F28AB2";
+          keyColor = "cyan";
+          outputColor = "cyan";
           folders = "/";
           format = "{size-used} / {size-total} ({size-percentage}) - {filesystem}";
         }
-        {
-          type = "disk";
-          key = "└ 󰋊 DIS";
-          keyColor = "#F28AB2";
-          outputColor = "#F28AB2";
-          folders = "/mnt/fedora";
-          format = "{size-used} / {size-total} ({size-percentage}) - {filesystem}";
-        }
-
+        
         "break"
 
         # --------------------------
@@ -311,7 +387,7 @@
         # --------------------------
         {
           type = "colors";
-          key = "";
+          key = " ";
           symbol = "block";
         }
       ];
@@ -340,6 +416,7 @@
 
     # 字体
     noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
   ];

@@ -1,0 +1,192 @@
+[bar.default]
+background_opacity = 0.7999999821186066
+capsule = true
+end = [ "group:g2" ]
+font_family = "Noto Sans CJK SC"
+margin_edge = 5
+margin_ends = 12
+padding = 8
+radius = 20
+start = [ "group:g1" ]
+thickness = 46
+widget_spacing = 8
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "launcher", "workspaces", "weather" ]
+    opacity = 1.0
+    padding = 8.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "media", "tray", "notifications", "network", "volume", "brightness", "control-center", "session" ]
+    opacity = 1.0
+    padding = 6.0
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[keybinds]
+select_all = [ "Ctrl+Shift+s" ]
+
+[location]
+address = "恩施市"
+
+[lockscreen]
+fingerprint = false
+
+[lockscreen_widgets]
+schema_version = 2
+widget_order = [ "lockscreen-login-box@HDMI-A-2" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "HDMI-A-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[shell]
+avatar_path = "/home/user/Pictures/杂图/nixos-pleading.png"
+font_family = "Noto Sans CJK SC"
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.panel]
+    floating_layer = "top"
+
+    [shell.screenshot]
+    annotate = true
+    append_mode_suffix = true
+    confirm_region = false
+    copy_to_clipboard = true
+    delete_clears_clipboard = true
+    directory = "/home/user/Pictures/Screenshots"
+    filename_pattern = "Screenshot_%Y%m%d_%H%M%S"
+    format = "png"
+    freeze_screen = true
+    pipe_command = ""
+    pipe_to_command = false
+    region_border_width = 2.0
+    remember_last_region = false
+    save_to_file = true
+    show_cursor = false
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "outline"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "outline"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "outline"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "outline"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "outline"
+
+[theme]
+builtin = "Gruvbox"
+community_palette = "Noctalia Classic"
+mode = "auto"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "niri" ]
+    community_ids = [ "telegram", "steam", "fastfetch", "obs", "qbittorrent", "thunderbird", "fcitx5", "yazi" ]
+
+[wallpaper]
+directory = "/home/user/Pictures/壁纸"
+fill_mode = "stretch"
+
+    [wallpaper.default]
+    path = "/home/user/Pictures/壁纸/wallhaven-435048.jpg"
+
+    [wallpaper.last]
+    path = "/home/user/Pictures/壁纸/wallhaven-435048.jpg"
+
+    [wallpaper.monitors.HDMI-A-2]
+    path = "/home/user/Pictures/壁纸/wallhaven-435048.jpg"
+
+[widget.clock]
+capsule = true
+format = "{:%Y年%m月%d日 %H:%M}"
+
+[widget.launcher]
+custom_image = "/home/user/Pictures/杂图/Screenshot_20261216_183522-region.png"
+glyph = "nixos"
+
+[widget.screenshot]
+glyph = "screenshot"
+
+    [widget.screenshot.actions]
+    left = "screenshot-region"

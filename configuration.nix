@@ -173,6 +173,7 @@
   # Noctalia 图形登录界面
   services.displayManager.noctalia-greeter = {
     enable = true;
+    passwordlessSyncUsers = [ "user" ];
 
     cursorTheme = {
       package = pkgs.bibata-cursors;
