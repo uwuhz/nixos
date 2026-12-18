@@ -408,6 +408,8 @@
     
     # 图形应用
     mousepad
+    qq
+    wechat
     vlc
     splayer-next
     telegram-desktop
