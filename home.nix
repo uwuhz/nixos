@@ -1,6 +1,7 @@
-{config, pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
+  # 用户级配置；系统服务、驱动和系统字体由 configuration.nix 管理。
   # ==========================================
   # 1. 用户基础信息
   # ==========================================
@@ -10,25 +11,7 @@
   home.stateVersion = "26.11";
 
 
-  # ==========================================
-  # 2. 系统语言与输入法环境
-  # ==========================================
-
-  home.language = {
-    base = "zh_CN.UTF-8";
-    messages = "zh_CN.UTF-8";
-    ctype = "zh_CN.UTF-8";
-  };
-
-  home.sessionVariables = {
-    # Fcitx5 输入法环境变量
-    XMODIFIERS = "@im=fcitx";
-    SDL_IM_MODULE = "fcitx";
-    GTK_IM_MODULE = "fcitx";
-    QT_IM_MODULE = "fcitx";
-  };
-
-
+  
   # ==========================================
   # 3. 桌面环境与光标
   # ==========================================
@@ -165,19 +148,15 @@
   # ==========================================
 
   # 文件默认打开方式
-  xdg.mimeApps = {
-    enable = true;
-    defaultApplications = {
-      "text/plain" = "org.xfce.mousepad.desktop";
-    };
+  xdg.mimeApps.defaultApplications = {
+    "text/plain" = "org.xfce.mousepad.desktop";
+    "text/markdown" = "org.xfce.mousepad.desktop";
+    "x-scheme-handler/http" = "firefox.desktop";
+    "x-scheme-handler/https" = "firefox.desktop";
+    "video/*" = "vlc.desktop";
+    "audio/*" = "splayer-next.desktop";
   };
-
-  # 允许 Home Manager 覆盖已有配置文件
-  xdg.configFile = {
-    "mimeapps.list".force = true;
-  };
-
-
+  
   # ==========================================
   # 6. Git 配置
   # ==========================================
@@ -212,7 +191,30 @@
       withExternalGnupg = true;
     };
   };
+ 
   
+  programs.firefox = {
+  enable = true;
+  policies = {
+    ExtensionSettings = {
+      "uBlock0@raymondhill.net" = {
+        installation_mode = "force_installed";
+        install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+      };
+    };
+    PasswordManagerEnabled = false;   # 禁用内置密码管理器
+  };
+
+  profiles.default = {
+    isDefault = true;
+    settings = {
+      # user.js 偏好
+      "browser.tabs.loadInBackground" = true;
+      "gfx.webrender.all" = true;
+    };
+  };
+};
+
   # cava
   programs.cava = {
     enable = true;
@@ -229,7 +231,6 @@
     settings = {
       background_opacity = "0.75";   # 数值范围 0.0 ~ 1.0，1.0 为完全不透明
       dynamic_background_opacity = true;  # 允许运行时动态调整透明度（如用快捷键）[reference:1]
-      background_blur = 5;          # 可选：背景模糊效果（部分合成器支持）[reference:2] 
     };
   };
 
@@ -249,7 +250,7 @@
     settings = {
       logo = {
         type = "kitty-direct";
-        source = "~/.config/fastfetch/logo.png";
+        source = "$HOME/.config/fastfetch/logo.png";
         width = 36;
         height = 18;
         padding = { top = 1; left =2; right = 5; };
@@ -407,29 +408,22 @@
     
     # 图形应用
     mousepad
-    firefox
     vlc
     splayer-next
     telegram-desktop
     qbittorrent
     onlyoffice-desktopeditors
-
-    # 字体
-    noto-fonts-cjk-sans
-    noto-fonts-cjk-serif
-    noto-fonts-color-emoji
-    nerd-fonts.jetbrains-mono
   ];
 
-   fonts.fontconfig = {
-      enable = true;
-      defaultFonts = {
-        serif = [ "Noto Serif CJK SC" ];
-        sansSerif = [ "Noto Sans CJK SC" "JetBrainsMono Nerd Font" ];
-        monospace = [ "JetBrainsMono Nerd Font" ];
-        emoji = [ "Noto Color Emoji" ];
-      };
-    };  
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      serif = [ "Noto Serif CJK SC" ];
+      sansSerif = [ "Noto Sans CJK SC" "JetBrainsMono Nerd Font" ];
+      monospace = [ "JetBrainsMono Nerd Font" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
+  };  
   
   # ==========================================
   # 10. 外部设备自动挂载
@@ -440,4 +434,3 @@
     automount = true;
   };
 }
-

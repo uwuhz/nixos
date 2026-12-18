@@ -14,7 +14,6 @@
     efi.canTouchEfiVariables = true;
   };
 
-
   # ==========================================
   # 2. 网络与主机名
   # ==========================================
@@ -24,9 +23,8 @@
     networkmanager.enable = true;
   };
 
-
   # ==========================================
-  # 3. 时区与系统语言
+  # 3. 时区与系统语言和输入法
   # ==========================================
 
   time.timeZone = "Asia/Shanghai";
@@ -52,16 +50,26 @@
     };
   };
 
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+
+    fcitx5 = {
+      waylandFrontend = true;
+
+      addons = with pkgs; [
+        fcitx5-gtk
+        qt6Packages.fcitx5-chinese-addons
+      ];
+    };
+  };
 
   # ==========================================
   # 4. 用户与系统基础
   # ==========================================
-   
-  nix.settings.trusted-users = [ "root" "user" ];
 
   users.users.user = {
     isNormalUser = true;
-
     extraGroups = [
       "wheel"
       "networkmanager"
@@ -73,25 +81,16 @@
   # 启用 ZRAM 内存压缩
   zramSwap.enable = true;
 
-
   # ==========================================
   # 5. Nix 包管理器与镜像源
   # ==========================================
 
   nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-
+    trusted-users = [ "root" "user" ];
+    experimental-features = [ "nix-command" "flakes" ];
     substituters = [
-      # 中国科学技术大学镜像
       "https://mirrors.ustc.edu.cn/nix-channels/store"
-
-      # 清华大学镜像
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-
-      # 官方缓存
       "https://cache.nixos.org"
     ];
   };
@@ -99,6 +98,17 @@
   # 允许安装非自由软件
   nixpkgs.config.allowUnfree = true;
 
+
+  # 系统字体：桌面、登录界面及系统应用共用
+  fonts = {
+    fontconfig.enable = true;
+    packages = with pkgs; [
+      noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
+      noto-fonts-color-emoji
+      nerd-fonts.jetbrains-mono
+    ];
+  };
 
   # ==========================================
   # 6. NVIDIA 显卡与图形驱动
@@ -124,7 +134,7 @@
     nvidiaSettings = true;
 
     # GTX 1080 Ti 使用 580 长期支持驱动
-    branch = "legacy_580";
+    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   };
 
   boot.kernelParams = [
@@ -135,12 +145,7 @@
   # NVIDIA VA-API 视频解码环境
   environment.variables = {
     LIBVA_DRIVER_NAME = "nvidia";
-
-    # Firefox 使用 NVIDIA VA-API 时需要注意的兼容性设置。
-    # 此设置会关闭 Firefox RDD 沙箱，存在安全性取舍。
-    MOZ_DISABLE_RDD_SANDBOX = "1";
   };
-
 
   # ==========================================
   # 7. 音频系统（PipeWire）
@@ -158,7 +163,6 @@
 
     pulse.enable = true;
   };
-
 
   # ==========================================
   # 8. 桌面环境与图形登录
@@ -186,43 +190,8 @@
     };
   };
 
-
   # ==========================================
-  # 9. 输入法（Fcitx5）
-  # ==========================================
-
-  i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-
-    fcitx5 = {
-      waylandFrontend = true;
-
-      addons = with pkgs; [
-        fcitx5-gtk
-        qt6Packages.fcitx5-chinese-addons
-      ];
-    };
-  };
-
-
-  # ==========================================
-  # 10. 网络代理（Clash Verge）
-  # ==========================================
-
-  programs.clash-verge = {
-    enable = true;
-
-    # 启用 Service Mode
-    serviceMode = true;
-
-    # 不随系统自动启动
-    autoStart = false;
-  };
-
-
-  # ==========================================
-  # 11. 磁盘管理与自动挂载
+  # 9. 磁盘管理与自动挂载
   # ==========================================
 
   # GVFS：文件管理器虚拟文件系统支持
@@ -276,17 +245,8 @@
     ];
   };
 
-
   # ==========================================
-  # 12. 容器与应用兼容
-  # ==========================================
-
-  # Linyaps 应用运行环境
-  services.linyaps.enable = true;
-
-
-  # ==========================================
-  # 13. 游戏平台（Steam）
+  # 10. 应用
   # ==========================================
 
   programs.steam = {
@@ -299,21 +259,28 @@
     dedicatedServer.openFirewall = false;
   };
 
+  programs.clash-verge = {
+    enable = true;
+    serviceMode = true;
+    autoStart = false;
+  };
+
+
+  # 关键：调整防火墙以允许TUN模式工作
+  networking.firewall.checkReversePath = "loose"; # 或 false
 
   # ==========================================
-  # 14. 系统级软件包
+  # 11. 系统级软件包
   # ==========================================
 
   environment.systemPackages = with pkgs; [
     nano
   ];
 
-
   # ==========================================
-  # 15. 系统状态版本
+  # 12. 系统状态版本
   # ==========================================
 
   # 保持初次安装时的版本，不要随系统升级而修改
   system.stateVersion = "26.11";
 }
-
