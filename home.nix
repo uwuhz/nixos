@@ -191,30 +191,7 @@
       withExternalGnupg = true;
     };
   };
- 
-  
-  programs.firefox = {
-  enable = true;
-  policies = {
-    ExtensionSettings = {
-      "uBlock0@raymondhill.net" = {
-        installation_mode = "force_installed";
-        install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
-      };
-    };
-    PasswordManagerEnabled = false;   # 禁用内置密码管理器
-  };
-
-  profiles.default = {
-    isDefault = true;
-    settings = {
-      # user.js 偏好
-      "browser.tabs.loadInBackground" = true;
-      "gfx.webrender.all" = true;
-    };
-  };
-};
-
+   
   # cava
   programs.cava = {
     enable = true;
@@ -413,6 +390,7 @@
     vlc
     splayer-next
     telegram-desktop
+    firefox
     qbittorrent
     onlyoffice-desktopeditors
   ];
