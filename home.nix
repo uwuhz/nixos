@@ -240,14 +240,18 @@
   # 5. 桌面应用与文件关联
   # ==========================================
 
-  # 文件默认打开方式
-  xdg.mimeApps.defaultApplications = {
-    "text/plain" = "org.xfce.mousepad.desktop";
-    "text/markdown" = "org.xfce.mousepad.desktop";
-    "x-scheme-handler/http" = "firefox.desktop";
-    "x-scheme-handler/https" = "firefox.desktop";
-    "video/*" = "vlc.desktop";
-    "audio/*" = "splayer-next.desktop";
+  xdg.enable = true;
+  xdg.mime.enable = true;
+
+  xdg.mimeApps = {
+    enable = true;
+
+    defaultApplications = {
+      "text/plain" = "org.xfce.mousepad.desktop";
+      "text/markdown" = "org.xfce.mousepad.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+    };  
   };
   
   # ==========================================
@@ -308,9 +312,6 @@
   # 8. Fastfetch 系统信息
   # ==========================================
   
-  # 确保 XDG 目录由 Home Manager 管理
-  xdg.enable = true;
-
   # 把 git 仓库里的源文件部署到 ~/.config/fastfetch/logo.png
   xdg.configFile."fastfetch/logo.png".source = ./assets/nixos-girl.png;
 

@@ -265,16 +265,15 @@
     autoStart = false;
   };
 
-
-  # 关键：调整防火墙以允许TUN模式工作
   networking.firewall.checkReversePath = "loose"; # 或 false
-
+  
   # ==========================================
   # 11. 系统级软件包
   # ==========================================
 
   environment.systemPackages = with pkgs; [
     nano
+    gparted
   ];
 
   # ==========================================
