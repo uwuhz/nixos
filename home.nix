@@ -50,93 +50,186 @@
 
     // 快捷键绑定
     binds {
-        // 快捷键概览
+        // 显示快捷键帮助
         Mod+Shift+Slash { show-hotkey-overlay; }
 
         // 退出 Niri
-        Mod+Shift+E { quit; }
+        Mod+Shift+E hotkey-overlay-title="退出 Niri" {
+            quit;
+        }
 
-        // 关闭窗口
-        Mod+Q { close-window; }
+        // 锁定屏幕
+        Mod+Alt+L hotkey-overlay-title="锁定屏幕" {
+            spawn "loginctl" "lock-session";
+        }
 
-        // 焦点切换列
-        Mod+Left  { focus-column-left; }
-        Mod+Right { focus-column-right; }
+        // 切换快捷键抑制
+        Mod+Escape hotkey-overlay-title="切换快捷键抑制" {
+            toggle-keyboard-shortcuts-inhibit;
+        }
 
-        // 移动列
-        Mod+Ctrl+Left  { move-column-left; }
-        Mod+Ctrl+Right { move-column-right; }
 
-        // 切换工作区
-        Mod+Page_Down { focus-workspace-down; }
-        Mod+Page_Up   { focus-workspace-up; }
+        // --------------------------------------
+        // 窗口管理
+        // --------------------------------------
 
-        // 移动列到工作区
-        Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
-        Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+        // 关闭当前窗口
+        Mod+Q hotkey-overlay-title="关闭当前窗口" {
+            close-window;
+        }
 
-        // 切换列预设宽度
-        Mod+R { switch-preset-column-width; }
+        // 最大化当前列
+        Mod+F hotkey-overlay-title="最大化当前列" {
+            maximize-column;
+        }
 
-        // 最大化列/窗口
-        Mod+F { maximize-column; }
+        // 切换窗口浮动和平铺
+        Mod+V hotkey-overlay-title="切换浮动与平铺" {
+            toggle-window-floating;
+        }
 
-        // 窗口靠左 / 靠右（consume / expel）
-        Mod+BracketLeft  { consume-or-expel-window-left; }
-        Mod+BracketRight { consume-or-expel-window-right; }
+        // 在浮动窗口和平铺窗口之间切换焦点
+        Mod+Shift+V hotkey-overlay-title="切换浮动与平铺窗口焦点" {
+            switch-focus-between-floating-and-tiling;
+        }
 
-        // 切换浮动/平铺
-        Mod+V       { toggle-window-floating; }
-        Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+        // 打开或关闭窗口概览
+        Mod+O hotkey-overlay-title="窗口概览" {
+            toggle-overview;
+        }
 
-        // 窗口概览
-        Mod+O { toggle-overview; }
+        // 当前列居中
+        Mod+C hotkey-overlay-title="居中当前列" {
+            center-column;
+        }
 
-        // 打开kitty 
-        Mod+Return { spawn "kitty"; }
+        // 切换列宽预设
+        Mod+R hotkey-overlay-title="切换列宽预设" {
+            switch-preset-column-width;
+        }
 
-        // 打开yazi
-        Mod+T { spawn "kitty" "yazi"; }
+        // 窗口向左靠拢或移出
+        Mod+BracketLeft hotkey-overlay-title="向左调整窗口位置" {
+            consume-or-expel-window-left;
+        }
 
-        // 打开Firefox
-        Mod+M {
+        // 窗口向右靠拢或移出
+        Mod+BracketRight hotkey-overlay-title="向右调整窗口位置" {
+            consume-or-expel-window-right;
+        }
+
+
+        // --------------------------------------
+        // 窗口焦点切换
+        // --------------------------------------
+
+        // 聚焦左侧列
+        Mod+Left hotkey-overlay-title="聚焦左侧窗口列" {
+            focus-column-left;
+        }
+
+        // 聚焦右侧列
+        Mod+Right hotkey-overlay-title="聚焦右侧窗口列" {
+            focus-column-right;
+        }
+
+
+        // --------------------------------------
+        // 窗口移动
+        // --------------------------------------
+
+        // 当前列向左移动
+        Mod+Ctrl+Left hotkey-overlay-title="向左移动当前列" {
+            move-column-left;
+        }
+
+        // 当前列向右移动
+        Mod+Ctrl+Right hotkey-overlay-title="向右移动当前列" {
+            move-column-right;
+        }
+
+
+        // --------------------------------------
+        // 工作区切换
+        // --------------------------------------
+
+        // 切换到下一个工作区
+        Mod+Page_Down hotkey-overlay-title="切换到下一个工作区" {
+            focus-workspace-down;
+        }
+
+        // 切换到上一个工作区
+        Mod+Page_Up hotkey-overlay-title="切换到上一个工作区" {
+            focus-workspace-up;
+        }
+
+        // 将当前列移动到下一个工作区
+        Mod+Ctrl+Page_Down hotkey-overlay-title="将当前列移动到下一个工作区" {
+            move-column-to-workspace-down;
+        }
+
+        // 将当前列移动到上一个工作区
+        Mod+Ctrl+Page_Up hotkey-overlay-title="将当前列移动到上一个工作区" {
+            move-column-to-workspace-up;
+        }
+
+
+        // --------------------------------------
+        // 应用程序启动
+        // --------------------------------------
+
+        // 打开 Kitty 终端
+        Mod+Return hotkey-overlay-title="打开终端 Kitty" {
+            spawn "kitty";
+        }
+
+        // 打开 Yazi 文件管理器
+        Mod+T hotkey-overlay-title="打开文件管理器 Yazi" {
+            spawn "kitty" "yazi";
+        }
+
+        // 打开 Firefox 浏览器
+        Mod+M hotkey-overlay-title="打开 Firefox 浏览器" {
             spawn "firefox";
         }
 
-        // 打开或关闭 Noctalia 启动器
-        Mod+D {
+        // 打开或关闭 Noctalia 应用启动器
+        Mod+D hotkey-overlay-title="打开应用启动器" {
             spawn "noctalia" "msg" "panel-toggle" "launcher";
         }
 
-        // 全屏窗口
-        Mod+Shift+F { fullscreen-window; }
 
-        // 列居中
-        Mod+C { center-column; }
+        // --------------------------------------
+        // Noctalia 桌面控制
+        // --------------------------------------
 
-        // Noctalia 控制中心
-        Mod+S {
+        // 打开或关闭控制中心
+        Mod+S hotkey-overlay-title="打开控制中心" {
             spawn "noctalia" "msg" "panel-toggle" "control-center";
         }
 
-        // 打开或关闭 Noctalia 壁纸选择器
-        Mod+W {
-        spawn-sh "noctalia msg panel-toggle wallpaper";
+        // 打开或关闭壁纸选择器
+        Mod+W hotkey-overlay-title="打开壁纸选择器" {
+            spawn-sh "noctalia msg panel-toggle wallpaper";
         }
 
-        // 锁屏
-        Mod+Alt+L { spawn "loginctl" "lock-session"; }
 
-        // 切换快捷键抑制
-        Mod+Escape { toggle-keyboard-shortcuts-inhibit; }
-            
+        // --------------------------------------
+        // 全屏与截图
+        // --------------------------------------
+
+        // 切换全屏
+        Mod+Shift+F hotkey-overlay-title="切换全屏模式" {
+            fullscreen-window;
+        }
+
         // 区域截图
-        Mod+Shift+S hotkey-overlay-title="Region Screenshot" {
+        Mod+Shift+S hotkey-overlay-title="区域截图" {
             spawn "noctalia" "msg" "screenshot-region";
         }
 
         // 全屏截图
-        Mod+Shift+W hotkey-overlay-title="Fullscreen Screenshot" {
+        Mod+Shift+W hotkey-overlay-title="全屏截图" {
             spawn "noctalia" "msg" "screenshot-fullscreen";
         }
     }
