@@ -85,6 +85,7 @@
   # 5. Nix 包管理器与镜像源
   # ==========================================
 
+  
   nix.settings = {
     trusted-users = [ "root" ];
     experimental-features = [ "nix-command" "flakes" ];
@@ -92,6 +93,11 @@
       "https://mirrors.ustc.edu.cn/nix-channels/store"
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
       "https://cache.nixos.org"
+      "https://noctalia.cachix.org"
+    ];
+
+    trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
 

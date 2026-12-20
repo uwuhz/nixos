@@ -1,15 +1,6 @@
 {
   description = "NixOS configuration with Niri and Home Manager";
 
-  nixConfig = {
-    extra-substituters = [
-      "https://noctalia.cachix.org"
-    ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
-
   inputs = {
     # 通过代理获取 nixpkgs 与 Home Manager
     nixpkgs.url = "https://gh-proxy.com/https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
@@ -32,7 +23,6 @@
       modules = [
         ./configuration.nix
         ./hardware-configuration.nix
-
         noctalia.nixosModules.default
         home-manager.nixosModules.home-manager
 
@@ -41,9 +31,7 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             users.user = import ./home.nix;
-            sharedModules = [
-              noctalia.homeModules.default
-            ];
+            sharedModules = [ noctalia.homeModules.default ];
           };
         }
       ];
