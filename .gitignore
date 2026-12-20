@@ -1,2 +1,23 @@
+# Nix 构建结果
 result
 result-*
+
+# 编辑器临时文件
+*~
+*.swp
+*.swo
+*.ba
+*.backup
+*.old
+*.tmp
+
+# 日志文件
+*.log
+
+# direnv 缓存
+.direnv/
+.envrc.local
+
+# 系统文件
+.DS_Store
+Thumbs.db
