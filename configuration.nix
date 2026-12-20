@@ -86,7 +86,7 @@
   # ==========================================
 
   nix.settings = {
-    trusted-users = [ "root" "user" ];
+    trusted-users = [ "root" ];
     experimental-features = [ "nix-command" "flakes" ];
     substituters = [
       "https://mirrors.ustc.edu.cn/nix-channels/store"
@@ -169,7 +169,18 @@
   # ==========================================
 
   # Niri Wayland 窗口管理器
-  programs.niri.enable = true;
+  programs.niri = {
+    enable = true;
+    # 修复 niri-session 的 systemd 弃用警告
+    package = pkgs.niri.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace resources/niri-session \
+          --replace-fail \
+            'systemctl --user import-environment' \
+            'dbus-update-activation-environment --systemd --all'
+      '';
+    });
+  };
 
   # XWayland 兼容支持
   programs.xwayland.enable = true;

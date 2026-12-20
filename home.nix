@@ -10,10 +10,8 @@
   home.homeDirectory = "/home/user";
   home.stateVersion = "26.11";
 
-
-  
   # ==========================================
-  # 3. 桌面环境与光标
+  # 2. 桌面环境与光标
   # ==========================================
 
   home.pointerCursor = {
@@ -24,12 +22,10 @@
     gtk.enable = true;
   };
 
+  # ==========================================
+  # 3. Niri 窗口管理器
+  # ==========================================
 
-  # ==========================================
-  # 4. Niri 窗口管理器
-  # ==========================================
-   
-    
   xdg.configFile."niri/config.kdl".text = ''
     spawn-at-startup "fcitx5" "-d"
     spawn-at-startup "noctalia"
@@ -67,7 +63,6 @@
         Mod+Escape hotkey-overlay-title="切换快捷键抑制" {
             toggle-keyboard-shortcuts-inhibit;
         }
-
 
         // --------------------------------------
         // 窗口管理
@@ -118,7 +113,6 @@
             consume-or-expel-window-right;
         }
 
-
         // --------------------------------------
         // 窗口焦点切换
         // --------------------------------------
@@ -133,7 +127,6 @@
             focus-column-right;
         }
 
-
         // --------------------------------------
         // 窗口移动
         // --------------------------------------
@@ -147,7 +140,6 @@
         Mod+Ctrl+Right hotkey-overlay-title="向右移动当前列" {
             move-column-right;
         }
-
 
         // --------------------------------------
         // 工作区切换
@@ -173,7 +165,6 @@
             move-column-to-workspace-up;
         }
 
-
         // --------------------------------------
         // 应用程序启动
         // --------------------------------------
@@ -198,7 +189,6 @@
             spawn "noctalia" "msg" "panel-toggle" "launcher";
         }
 
-
         // --------------------------------------
         // Noctalia 桌面控制
         // --------------------------------------
@@ -212,7 +202,6 @@
         Mod+W hotkey-overlay-title="打开壁纸选择器" {
             spawn-sh "noctalia msg panel-toggle wallpaper";
         }
-
 
         // --------------------------------------
         // 全屏与截图
@@ -234,10 +223,9 @@
         }
     }
   '';
-  
-  
+
   # ==========================================
-  # 5. 桌面应用与文件关联
+  # 4. 桌面应用与文件关联
   # ==========================================
 
   xdg.enable = true;
@@ -251,11 +239,11 @@
       "text/markdown" = "org.xfce.mousepad.desktop";
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
-    };  
+    };
   };
-  
+
   # ==========================================
-  # 6. Git 配置
+  # 5. Git 配置
   # ==========================================
 
   programs.git = {
@@ -266,9 +254,8 @@
     };
   };
 
-
   # ==========================================
-  # 7. 桌面程序配置
+  # 6. 桌面程序配置
   # ==========================================
 
   # Noctalia 桌面 shell
@@ -288,7 +275,7 @@
       withExternalGnupg = true;
     };
   };
-   
+
   # cava
   programs.cava = {
     enable = true;
@@ -304,29 +291,29 @@
 
     settings = {
       background_opacity = "0.75";   # 数值范围 0.0 ~ 1.0，1.0 为完全不透明
-      dynamic_background_opacity = true;  # 允许运行时动态调整透明度（如用快捷键）[reference:1]
+      dynamic_background_opacity = true;  # 允许运行时动态调整透明度（如用快捷键）
     };
   };
 
   # ==========================================
-  # 8. Fastfetch 系统信息
+  # 7. Fastfetch 系统信息
   # ==========================================
-  
+
   # 把 git 仓库里的源文件部署到 ~/.config/fastfetch/logo.png
   xdg.configFile."fastfetch/logo.png".source = ./assets/nixos-girl.png;
 
   programs.fastfetch = {
     enable = true;
-   
+
     settings = {
       logo = {
         type = "kitty-direct";
         source = "$HOME/.config/fastfetch/logo.png";
         width = 36;
         height = 18;
-        padding = { top = 1; left =2; right = 5; };
+        padding = { top = 1; left = 2; right = 5; };
       };
-        
+
      display = {
         separator = "  ";
         key.width = 10;
@@ -428,7 +415,7 @@
           outputColor = "cyan";
           format = "{used} / {total} ({percentage})";
         }
-        
+
         {
           type = "gpu";
           key = "├ 󰢮 GPU";
@@ -451,7 +438,7 @@
           folders = "/";
           format = "{size-used} / {size-total} ({size-percentage}) - {filesystem}";
         }
-        
+
         "break"
 
         # --------------------------
@@ -467,7 +454,7 @@
   };
 
   # ==========================================
-  # 9. 用户级软件包
+  # 8. 用户级软件包
   # ==========================================
 
   home.packages = with pkgs; [
@@ -476,7 +463,6 @@
     btop
     yazi
 
-    
     # 图形应用
     mousepad
     qq
@@ -497,10 +483,10 @@
       monospace = [ "JetBrainsMono Nerd Font" ];
       emoji = [ "Noto Color Emoji" ];
     };
-  };  
-  
+  };
+
   # ==========================================
-  # 10. 外部设备自动挂载
+  # 9. 外部设备自动挂载
   # ==========================================
 
   services.udiskie = {
