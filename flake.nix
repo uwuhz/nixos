@@ -3,10 +3,10 @@
 
   inputs = {
     # 通过代理获取 nixpkgs 与 Home Manager
-    nixpkgs.url = "https://gh-proxy.com/https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
+    nixpkgs.url = "git+https://mirrors.nju.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
 
     home-manager = {
-      url = "https://gh-proxy.com/https://github.com/nix-community/home-manager/archive/master.tar.gz";
+      url = "git+https://gitee.com/mirrors/home-manager-nix.git?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

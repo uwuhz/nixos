@@ -295,6 +295,36 @@
     };
   };
 
+  programs.bash = {
+    enable = true;
+    enableCompletion = true;
+  };
+
+  programs.starship = {
+    enable = true;
+
+    # 以下为可选但强烈建议的 Shell 集成选项。
+    # Home Manager 会自动在你的 shell 配置文件中添加初始化代码。
+    enableBashIntegration = true;
+    # 在这里定制你的提示符样式。
+    # 下面的配置是一个基础示例，你可以根据 Starship 官方文档自由修改。
+    settings = {
+      # 关闭命令提示符前默认的空行，让界面更紧凑
+      add_newline = false;
+
+      # 自定义提示符的格式。例如，重现你截图中那种带色块的风格，
+      # 一种简单的做法是使用 Starship 的 "powerline" 预设，或者手动定义 format。
+      # 这里展示一个精简的、类似你截图风格的基础配置：
+      format = "$all$directory$git_branch$git_status$character";
+
+      # 你可以继续添加其他模块的详细配置，例如：
+      # character = {
+      #   success_symbol = "[>](bold green)";
+      #   error_symbol = "[✗](bold red)";
+      # };
+    };
+  };
+
   # ==========================================
   # 7. Fastfetch 系统信息
   # ==========================================
@@ -329,28 +359,28 @@
           type = "os";
           key = "  OS";
           keyColor = "magenta";
-          outputColor = "magenta";
+          outputColor = "#D4E5EF";
           format = "{name} {version} ({codename}) {arch}";
         }
         {
           type = "kernel";
           key = "├  KER";
           keyColor = "magenta";
-          outputColor = "magenta";
+          outputColor = "#D4E5EF";
           format = "{sysname} {release}";
         }
         {
           type = "packages";
           key = "├ 󰏖 PAK";
           keyColor = "magenta";
-          outputColor = "magenta";
+          outputColor = "#D4E5EF";
           format = "{all}";
         }
         {
           type = "title";
           key = "└  USR";
           keyColor = "magenta";
-          outputColor = "magenta";
+          outputColor = "#D4E5EF";
           format = "{user-name}@{host-name}";
         }
 
@@ -363,14 +393,14 @@
           type = "wm";
           key = "WM";
           keyColor = "yellow";
-          outputColor = "yellow";
+          outputColor = "#D4E5EF";
           format = "{pretty-name} {version} ({protocol})";
         }
         {
           type = "shell";
           key = "├ 󰆍 SHE";
           keyColor = "yellow";
-          outputColor = "yellow";
+          outputColor = "#D4E5EF";
 
           format = "{pretty-name} {version}";
         }
@@ -378,14 +408,14 @@
           type = "terminal";
           key = "├  TER";
           keyColor = "yellow";
-          outputColor = "yellow";
+          outputColor = "#D4E5EF";
           format = "{pretty-name} {version}";
         }
         {
           type = "terminalfont";
           key = "└ 󰛖 TFO";
           keyColor = "yellow";
-          outputColor = "yellow";
+          outputColor = "#D4E5EF";
           format = "{name} ({size}pt)";
         }
 
@@ -398,21 +428,21 @@
           type = "host";
           key = "PC";
           keyColor = "cyan";
-          outputColor = "cyan";
+          outputColor = "#D4E5EF";
           format = "{name} ({version})";
         }
         {
           type = "cpu";
           key = "├ 󰻠 CPU";
           keyColor = "cyan";
-          outputColor = "cyan";
+          outputColor = "#D4E5EF";
           format = "{name} ({cores-logical}) @ {freq-max}";
         }
         {
           type = "memory";
           key = "├ 󰍛 MEM";
           keyColor = "cyan";
-          outputColor = "cyan";
+          outputColor = "#D4E5EF";
           format = "{used} / {total} ({percentage})";
         }
 
@@ -420,21 +450,21 @@
           type = "gpu";
           key = "├ 󰢮 GPU";
           keyColor = "cyan";
-          outputColor = "cyan";
+          outputColor = "#D4E5EF";
           format = "{name}";
         }
         {
           type = "display";
           key = "├ 󰍹 MON";
           keyColor = "cyan";
-          outputColor = "cyan";
+          outputColor = "#D4E5EF";
           format = "{name} {width}x{height}@{refresh-rate}";
         }
         {
           type = "disk";
           key = "├ 󰋊 DIS";
           keyColor = "cyan";
-          outputColor = "cyan";
+          outputColor = "#D4E5EF";
           folders = "/";
           format = "{size-used} / {size-total} ({size-percentage}) - {filesystem}";
         }
