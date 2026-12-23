@@ -16,3 +16,7 @@ sudo nixos-rebuild list-generations # 查看现有代际
 sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations # 代际编号
 sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot # 刷新启动项
 nix-collect-garbage -d # 执行垃圾回收
+
+# 清空回收站中的文件和元数据
+rm -rf ~/.local/share/Trash/files/*
+rm -rf ~/.local/share/Trash/info/*
