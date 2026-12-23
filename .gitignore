@@ -6,7 +6,7 @@ result-*
 *~
 *.swp
 *.swo
-*.ba
+*.bak
 *.backup
 *.old
 *.tmp

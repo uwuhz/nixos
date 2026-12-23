@@ -2,7 +2,6 @@
   description = "NixOS configuration with Niri and Home Manager";
 
   inputs = {
-    # 通过代理获取 nixpkgs 与 Home Manager
     nixpkgs.url = "git+https://mirrors.nju.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
 
     home-manager = {

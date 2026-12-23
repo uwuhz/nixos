@@ -1,0 +1,68 @@
+environment {
+  LIBVA_DRIVER_NAME "nvidia"
+  NVD_BACKEND "direct"
+  MOZ_DISABLE_RDD_SANDBOX "1"
+}
+
+spawn-at-startup "fcitx5" "-d"
+
+// 键盘布局
+input {
+  keyboard {
+    xkb {
+      layout "us"
+    }
+  }
+}
+
+// 所有窗口透明度
+window-rule {
+  opacity 0.92
+}
+
+binds {
+  Mod+Shift+Slash hotkey-overlay-title="显示快捷键帮助" { show-hotkey-overlay; }
+  Mod+Shift+E hotkey-overlay-title="退出 Niri" { quit; }
+  Mod+Alt+L hotkey-overlay-title="锁定屏幕" { spawn "loginctl" "lock-session"; }
+  Mod+Escape hotkey-overlay-title="切换快捷键抑制" { toggle-keyboard-shortcuts-inhibit; }
+
+  // 窗口管理
+  Mod+Q hotkey-overlay-title="关闭当前窗口" { close-window; }
+  Mod+M hotkey-overlay-title="最大化当前列" { maximize-column; }
+  Mod+V hotkey-overlay-title="切换浮动与平铺" { toggle-window-floating; }
+  Mod+Shift+V hotkey-overlay-title="切换浮动与平铺窗口焦点" { switch-focus-between-floating-and-tiling; }
+  Mod+O hotkey-overlay-title="窗口概览" { toggle-overview; }
+  Mod+C hotkey-overlay-title="居中当前列" { center-column; }
+  Mod+R hotkey-overlay-title="切换列宽预设" { switch-preset-column-width; }
+  Mod+BracketLeft hotkey-overlay-title="向左调整窗口位置" { consume-or-expel-window-left; }
+  Mod+BracketRight hotkey-overlay-title="向右调整窗口位置" { consume-or-expel-window-right; }
+
+  // 焦点与移动
+  Mod+Left hotkey-overlay-title="聚焦左侧窗口列" { focus-column-left; }
+  Mod+Right hotkey-overlay-title="聚焦右侧窗口列" { focus-column-right; }
+  Mod+Ctrl+Left hotkey-overlay-title="向左移动当前列" { move-column-left; }
+  Mod+Ctrl+Right hotkey-overlay-title="向右移动当前列" { move-column-right; }
+
+  // 工作区
+  Mod+Page_Down hotkey-overlay-title="切换到下一个工作区" { focus-workspace-down; }
+  Mod+Page_Up hotkey-overlay-title="切换到上一个工作区" { focus-workspace-up; }
+  Mod+Ctrl+Page_Down hotkey-overlay-title="将当前列移动到下一个工作区" { move-column-to-workspace-down; }
+  Mod+Ctrl+Page_Up hotkey-overlay-title="将当前列移动到上一个工作区" { move-column-to-workspace-up; }
+
+  // 启动应用
+  Mod+K hotkey-overlay-title="打开终端 Kitty" { spawn "kitty"; }
+  Mod+Y hotkey-overlay-title="打开文件管理器 Yazi" { spawn "kitty" "yazi"; }
+  Mod+F hotkey-overlay-title="打开 Firefox 浏览器" { spawn "firefox"; }
+  Mod+D hotkey-overlay-title="打开应用启动器" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+
+  // Noctalia 控制
+  Mod+S hotkey-overlay-title="打开控制中心" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+  Mod+W hotkey-overlay-title="打开壁纸选择器" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+
+  // 全屏与截图
+  Mod+Shift+F hotkey-overlay-title="切换全屏模式" { fullscreen-window; }
+  Mod+Shift+S hotkey-overlay-title="区域截图" { spawn "noctalia" "msg" "screenshot-region"; }
+  Mod+Shift+W hotkey-overlay-title="全屏截图" { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+}
+
+include optional=true "/home/user/.config/niri/noctalia.kdl"
