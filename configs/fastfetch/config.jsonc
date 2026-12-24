@@ -1,133 +1,41 @@
 {
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "type": "kitty-direct",
+    "type": "kitty",
     "source": "$HOME/.config/fastfetch/logo.png",
-    "width": 36,
-    "height": 18,
-    "padding": {
-      "top": 1,
-      "left": 2,
-      "right": 5
-    }
+    "width": 40,
+    "height": 19,
+    "padding": { "top": 2, "right": 2 }
   },
   "display": {
     "separator": "  ",
-    "key": {
-      "width": 10
-    },
+    "disableLinewrap": true,
     "color": {
-      "keys": "magenta",
-      "output": "yellow",
-      "title": "cyan"
+      "keys": "#82786d",
+      "title": "#f2f2f2"
     }
   },
   "modules": [
-    {
-      "type": "os",
-      "key": "  OS",
-      "keyColor": "magenta",
-      "outputColor": "#D4E5EF",
-      "format": "{name} {version} ({codename}) {arch}"
-    },
-    {
-      "type": "kernel",
-      "key": "├  KER",
-      "keyColor": "magenta",
-      "outputColor": "#D4E5EF",
-      "format": "{sysname} {release}"
-    },
-    {
-      "type": "packages",
-      "key": "├ 󰏖 PAK",
-      "keyColor": "magenta",
-      "outputColor": "#D4E5EF",
-      "format": "{all}"
-    },
-    {
-      "type": "title",
-      "key": "└  USR",
-      "keyColor": "magenta",
-      "outputColor": "#D4E5EF",
-      "format": "{user-name}@{host-name}"
-    },
-    "break",
-    {
-      "type": "wm",
-      "key": "WM",
-      "keyColor": "yellow",
-      "outputColor": "#D4E5EF",
-      "format": "{pretty-name} {version} ({protocol})"
-    },
-    {
-      "type": "shell",
-      "key": "├ 󰆍 SHE",
-      "keyColor": "yellow",
-      "outputColor": "#D4E5EF",
-      "format": "{pretty-name} {version}"
-    },
-    {
-      "type": "terminal",
-      "key": "├  TER",
-      "keyColor": "yellow",
-      "outputColor": "#D4E5EF",
-      "format": "{pretty-name} {version}"
-    },
-    {
-      "type": "terminalfont",
-      "key": "└ 󰛖 TFO",
-      "keyColor": "yellow",
-      "outputColor": "#D4E5EF",
-      "format": "{name} ({size}pt)"
-    },
-    "break",
-    {
-      "type": "host",
-      "key": "PC",
-      "keyColor": "cyan",
-      "outputColor": "#D4E5EF",
-      "format": "{name} ({version})"
-    },
-    {
-      "type": "cpu",
-      "key": "├ 󰻠 CPU",
-      "keyColor": "cyan",
-      "outputColor": "#D4E5EF",
-      "format": "{name} ({cores-logical}) @ {freq-max}"
-    },
-    {
-      "type": "memory",
-      "key": "├ 󰍛 MEM",
-      "keyColor": "cyan",
-      "outputColor": "#D4E5EF",
-      "format": "{used} / {total} ({percentage})"
-    },
-    {
-      "type": "gpu",
-      "key": "├ 󰢮 GPU",
-      "keyColor": "cyan",
-      "outputColor": "#D4E5EF",
-      "format": "{name}"
-    },
-    {
-      "type": "display",
-      "key": "├ 󰍹 MON",
-      "keyColor": "cyan",
-      "outputColor": "#D4E5EF",
-      "format": "{name} {width}x{height}@{refresh-rate}"
-    },
-    {
-      "type": "disk",
-      "key": "└ 󰋊 DIS",
-      "keyColor": "cyan",
-      "outputColor": "#D4E5EF",
-      "folders": "/",
-      "format": "{size-used} / {size-total} ({size-percentage}) - {filesystem}"
-    },
-    "break",
-    {
-      "type": "colors",
-      "key": " ",
-      "symbol": "block"
-    }
+    { "type": "title", "color": { "user": "#f2f2f2", "at": "#82786d", "host": "#727163" } },
+    { "type": "separator", "string": "─", "times": 40, "outputColor": "#656360" },
+    { "type": "os", "key": "    OS" },
+    { "type": "kernel", "key": "   Kernel" },
+    { "type": "uptime", "key": "   Uptime" },
+    { "type": "packages", "key": "   Packages" },
+    { "type": "shell", "key": "   Shell" },
+    { "type": "terminal", "key": "   Terminal" },
+    { "type": "terminalfont", "key": "  󰊕 Font" },
+    { "type": "de", "key": "   DE" },
+    { "type": "wm", "key": "   WM" },
+    { "type": "separator", "string": "─", "times": 40, "outputColor": "#656360" },
+    { "type": "host", "key": "  󰩘 Host" },
+    { "type": "cpu", "key": "   CPU" },
+    { "type": "gpu", "key": "   GPU" },
+    { "type": "memory", "key": "   Memory" },
+    { "type": "disk", "key": "   Disk" },
+    { "type": "display", "key": "  󰍙 Display" },
+    { "type": "separator", "string": "─", "times": 40, "outputColor": "#656360" },
+    { "type": "localip", "key": "  󰩠 Local IP" },
+    { "type": "colors", "symbol": "circle", "paddingLeft": 2 }
   ]
 }
