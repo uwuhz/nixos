@@ -2,7 +2,7 @@
   description = "NixOS configuration with Niri and Home Manager";
 
   inputs = {
-    nixpkgs.url = "git+https://mirrors.nju.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     home-manager = {
       url = "git+https://gitee.com/mirrors/home-manager-nix.git?ref=master";
