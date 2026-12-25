@@ -51,8 +51,8 @@ binds {
 
   // 启动应用
   Mod+K hotkey-overlay-title="打开终端 Kitty" { spawn "kitty"; }
-  Mod+Y hotkey-overlay-title="打开文件管理器 Yazi" { spawn "kitty" "yazi"; }
-  Mod+F hotkey-overlay-title="打开 Firefox 浏览器" { spawn "firefox"; }
+  Mod+L hotkey-overlay-title="打开文件管理器 luciole" { spawn "luciole"; }
+  Mod+F hotkey-overlay-title="打开浏览器 Firefox" { spawn "firefox"; }
   Mod+D hotkey-overlay-title="打开应用启动器" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 
   // Noctalia 控制

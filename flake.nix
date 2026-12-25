@@ -13,9 +13,11 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
-  outputs = { nixpkgs, home-manager, noctalia, ... }: {
+  outputs = { nixpkgs, home-manager, noctalia, luciole, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -30,7 +32,7 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             users.user = import ./home.nix;
-            sharedModules = [ noctalia.homeModules.default ];
+            sharedModules = [ noctalia.homeModules.default luciole.homeModules.default ];
           };
         }
       ];
