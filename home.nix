@@ -26,18 +26,25 @@
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
       "inode/directory" = "dev.noctalia.luciole.desktop";
+      "video/mp4" = "vlc.desktop";
+      "video/x-matroska" = "vlc.desktop";
+      "video/webm" = "vlc.desktop";
+      "video/mpeg" = "vlc.desktop";
+      "video/quicktime" = "vlc.desktop";
+      "video/x-msvideo" = "vlc.desktop";
+      "video/x-flv" = "vlc.desktop";
+      "video/ogg" = "vlc.desktop";
+      "video/3gpp" = "vlc.desktop";
+      "video/x-ms-wmv" = "vlc.desktop";
     };
   };
 
   # ── 字体别名 ──────────────────────────────────────
-  fonts.fontconfig = {
-    enable = true;
-    defaultFonts = {
-      serif = [ "Noto Serif CJK SC" ];
-      sansSerif = [ "Noto Sans CJK SC" "JetBrainsMono Nerd Font" ];
-      monospace = [ "JetBrainsMono Nerd Font" ];
-      emoji = [ "Noto Color Emoji" ];
-    };
+  fonts.fontconfig.defaultFonts = {
+    serif = [ "Noto Serif CJK SC" ];
+    sansSerif = [ "Noto Sans CJK SC" "JetBrainsMono Nerd Font" ];
+    monospace = [ "JetBrainsMono Nerd Font" ];
+    emoji = [ "Noto Color Emoji" ];
   };
 
   # ── 外设 ──────────────────────────────────────────
@@ -159,7 +166,7 @@
 
   programs.fastfetch = {
     enable = true;
-    settings = builtins.fromJSON (builtins.readFile ./fastfetch/config.jsonc);
+    settings = builtins.fromJSON (builtins.readFile ./fastfetch/config.json);
   };
 
   # ── 浏览器：Firefox ──────────────────────────────
