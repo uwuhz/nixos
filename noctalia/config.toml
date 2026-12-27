@@ -14,6 +14,7 @@ widget_spacing = 8
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
+    border = ""
     border_width = 0.0
     enabled = true
     fill = "surface_container"
@@ -34,6 +35,7 @@ widget_spacing = 8
     padding = 6.0
 
 [desktop_widgets]
+enabled = false
 schema_version = 2
 widget_order = []
 
@@ -154,28 +156,28 @@ font_family = "Noto Sans CJK SC"
     variant = "outline"
 
 [theme]
-builtin = "Gruvbox"
+builtin = "Rosé Pine"
 community_palette = "Noctalia Classic"
 mode = "auto"
 source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "niri" ]
-    community_ids = [ "telegram", "steam", "fastfetch", "obs", "qbittorrent", "thunderbird", "fcitx5", "yazi" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "luciole", "niri", "qt" ]
+    community_ids = [ "telegram", "steam", "fastfetch", "obs", "qbittorrent", "thunderbird", "fcitx5" ]
 
 [wallpaper]
 directory = "/home/user/Pictures/壁纸"
 fill_mode = "stretch"
 
     [wallpaper.default]
-    path = "/home/user/Pictures/壁纸/wallhaven-435048.jpg"
+    path = "/home/user/Pictures/壁纸/毛绒少女们的温馨桌游时光.png"
 
     [wallpaper.last]
-    path = "/home/user/Pictures/壁纸/wallhaven-435048.jpg"
+    path = "/home/user/Pictures/壁纸/毛绒少女们的温馨桌游时光.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/user/Pictures/壁纸/wallhaven-435048.jpg"
+    path = "/home/user/Pictures/壁纸/毛绒少女们的温馨桌游时光.png"
 
 [widget.clock]
 capsule = true
