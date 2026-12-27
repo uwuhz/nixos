@@ -26,16 +26,16 @@
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
       "inode/directory" = "dev.noctalia.luciole.desktop";
-      "video/mp4" = "vlc.desktop";
-      "video/x-matroska" = "vlc.desktop";
-      "video/webm" = "vlc.desktop";
-      "video/mpeg" = "vlc.desktop";
-      "video/quicktime" = "vlc.desktop";
-      "video/x-msvideo" = "vlc.desktop";
-      "video/x-flv" = "vlc.desktop";
-      "video/ogg" = "vlc.desktop";
-      "video/3gpp" = "vlc.desktop";
-      "video/x-ms-wmv" = "vlc.desktop";
+      "video/mp4" = "mpv.desktop";
+      "video/x-matroska" = "mpv.desktop";
+      "video/webm" = "mpv.desktop";
+      "video/mpeg" = "mpv.desktop";
+      "video/quicktime" = "mpv.desktop";
+      "video/x-msvideo" = "mpv.desktop";
+      "video/x-flv" = "mpv.desktop";
+      "video/ogg" = "mpv.desktop";
+      "video/3gpp" = "mpv.desktop";
+      "video/x-ms-wmv" = "mpv.desktop";
     };
   };
 
@@ -132,11 +132,11 @@
 
   # ── 桌面组件：Niri / Noctalia / Luciole / Kitty ───
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
-
+  
   programs.noctalia = {
     enable = true;
     settings = ./noctalia/config.toml;
-    systemd.enable = true;
+    systemd.enable = false;
   };
 
   programs.luciole = {
@@ -199,13 +199,75 @@
     };
   };
 
+  programs.mpv = {
+    enable = true;
+    config = {
+      hwdec = "nvdec";
+      hwdec-software-fallback = false;
+      sub-font = "Noto Sans CJK SC";
+      sub-font-size = 42;
+      sub-color = "#FFFFFF";
+      sub-border-size = 2;
+      sub-shadow-offset = 1;
+      osd-font = "Noto Sans CJK SC";
+      osd-font-size = 32;
+      title = "\${media-title}";
+    };
+  };
+
+  xdg.configFile."mpv/menu.conf".text = ''
+    播放/暂停	cycle pause
+    停止	stop
+
+    播放列表	$playlist
+    音视频轨道	$tracks
+    章节	$chapters
+
+    播放速度
+      50%	set speed 0.5
+      75%	set speed 0.75
+      正常速度	set speed 1
+      125%	set speed 1.25
+      150%	set speed 1.5
+      200%	set speed 2
+
+    视频
+      视频轨道	$video-tracks
+      截图	screenshot
+      视频比例
+        16:9	set video-aspect-override 16:9
+        4:3	set video-aspect-override 4:3
+
+    音频
+      音频轨道	$audio-tracks
+      静音	cycle mute
+      音量增加	add volume 2
+      音量降低	add volume -2
+
+    字幕
+      字幕轨道	$sub-tracks
+      显示/隐藏字幕	cycle sub-visibility
+      字幕延迟增加	add sub-delay 0.1
+      字幕延迟减少	add sub-delay -0.1
+
+    窗口
+      全屏	cycle fullscreen
+      窗口边框	cycle border
+
+    查看
+      播放统计信息	script-binding stats/display-page-1-toggle
+      文件信息	script-binding stats/display-page-5-toggle
+
+    退出   quit
+  '';
+
   # ── 包列表 ────────────────────────────────────────
   home.packages = with pkgs; [
+    xwayland-satellite
     btop
     mousepad
     qq
     wechat
-    vlc
     splayer-next
     telegram-desktop
     qbittorrent

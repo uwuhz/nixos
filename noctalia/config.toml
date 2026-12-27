@@ -182,7 +182,7 @@ capsule = true
 format = "{:%Y年%m月%d日 %H:%M}"
 
 [widget.launcher]
-custom_image = "/home/user/Pictures/杂图/Screenshot_20261216_183522-region.png"
+custom_image = "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg"
 glyph = "nixos"
 
 [widget.screenshot]

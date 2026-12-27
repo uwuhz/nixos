@@ -92,18 +92,25 @@
   # ── 桌面：portal / keyring / 合成器 / 登录管理器 ──
   xdg.portal = {
     enable = true;
-    extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
     config = {
       common.default = "gtk";
       niri."org.freedesktop.impl.portal.FileChooser" = "gtk";
     };
   };
 
-  services.gnome.gnome-keyring.enable = true;
+  services.gnome = {
+    gnome-keyring.enable = true;
+    gcr-ssh-agent.enable = true;
+  };
+
   security.pam.services.noctalia-greeter.enableGnomeKeyring = true;
 
   programs.xwayland.enable = true;
-  programs.niri.enable = true;
+
+  programs.niri = {
+    enable = true;
+    useNautilus = false;
+  };
 
   services.displayManager.noctalia-greeter = {
     enable = true;

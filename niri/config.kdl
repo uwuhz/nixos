@@ -5,6 +5,7 @@ environment {
 }
 
 spawn-at-startup "fcitx5" "-d"
+spawn-at-startup "noctalia"
 
 // 键盘布局
 input {
