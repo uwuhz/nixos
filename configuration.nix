@@ -5,6 +5,16 @@
   users.users.user = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
+    hashedPasswordFile = config.age.secrets."user-password".path;
+  };
+
+  age.identityPaths = [ "/home/user/.ssh/id_ed25519_age" ];
+
+  age.secrets."user-password" = {
+    file = ./secrets/user-password.age;
+    owner = "root";
+    group = "root";
+    mode = "0400";
   };
 
   zramSwap.enable = true;

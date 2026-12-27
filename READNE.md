@@ -37,3 +37,7 @@ ssh-add -l #正常显示/run/user/1000/gcr/ssh
 
 steam移除不需要的游戏：
 帮助-客服-输入游戏名字，有移除选项
+
+查看密码
+age -d -i ~/.ssh/id_ed25519_age /home/user/nixos/secrets/firefox-master.age
+age -d -i ~/.ssh/id_ed25519_age /home/user/nixos/secrets/thunderbird-master.age
