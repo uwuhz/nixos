@@ -94,7 +94,7 @@
     networkmanager.enable = true;
     firewall = {
       checkReversePath = "loose";
-      trustedInterfaces = [ "Mihomo" ];
+      trustedInterfaces = [ "Mihomo" "Meta" ];
       extraReversePathFilterRules = ''
         iifname { "Mihomo", "Meta" } accept comment "trusted clash tun interface"
       '';   
@@ -210,9 +210,8 @@
 
   programs.clash-verge-rev = {
     enable = true;
-    serviceMode = true;  # 启用服务模式，这是 TUN 模式和自动启动所必需的[reference:3]
-    tunMode = true;      # 如果需要 TUN 模式，则开启
-    autoStart = true;    # 可选：开机自动启动
+    serviceMode = true;
+    tunMode = true;
   };
   
   # ── 系统状态版本 ──────────────────────────────────
