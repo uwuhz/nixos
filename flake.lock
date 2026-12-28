@@ -1,22 +1,20 @@
 {
   "nodes": {
-    "agenix": {
+    "clash-verge": {
       "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795823210,
-        "narHash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
-        "owner": "ryantm",
-        "repo": "agenix",
-        "rev": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+        "lastModified": 1798260833,
+        "narHash": "sha256-l09iJihmkH8Xe/BS9CjSxnnochPEoCxsY+wDRuQAkRI=",
+        "owner": "zhouzhinian",
+        "repo": "clash-verge-nix",
+        "rev": "82259ac29ef65efa263a218ca2bebb9248b263dc",
         "type": "github"
       },
       "original": {
-        "owner": "ryantm",
-        "repo": "agenix",
+        "owner": "zhouzhinian",
+        "repo": "clash-verge-nix",
         "type": "github"
       }
     },
@@ -43,7 +41,7 @@
     },
     "luciole": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1798147730,
@@ -59,17 +57,40 @@
         "type": "github"
       }
     },
-    "nixpkgs": {
+    "nix-secrets": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+        "lastModified": 1798467506,
+        "narHash": "sha256-BFAYpjsVKi2Ch6ycBXR4cuqGQ9OwJJ17HL37YAEbskM=",
+        "owner": "unnamed-systems",
+        "repo": "nix-secrets",
+        "rev": "883dbc6f586ae74f87e9fb19279a8252d2edcec9",
+        "type": "github"
       },
       "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+        "owner": "unnamed-systems",
+        "repo": "nix-secrets",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
       }
     },
     "nixpkgs_2": {
@@ -83,6 +104,23 @@
       "original": {
         "type": "tarball",
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "ref": "nixos-unstable",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "shallow": true,
+        "type": "git",
+        "url": "https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git"
+      },
+      "original": {
+        "ref": "nixos-unstable",
+        "shallow": true,
+        "type": "git",
+        "url": "https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git"
       }
     },
     "noctalia": {
@@ -107,10 +145,11 @@
     },
     "root": {
       "inputs": {
-        "agenix": "agenix",
+        "clash-verge": "clash-verge",
         "home-manager": "home-manager",
         "luciole": "luciole",
-        "nixpkgs": "nixpkgs_2",
+        "nix-secrets": "nix-secrets",
+        "nixpkgs": "nixpkgs_3",
         "noctalia": "noctalia"
       }
     }

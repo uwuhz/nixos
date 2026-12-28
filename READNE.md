@@ -38,6 +38,4 @@ ssh-add -l #正常显示/run/user/1000/gcr/ssh
 steam移除不需要的游戏：
 帮助-客服-输入游戏名字，有移除选项
 
-查看密码
-cat "$XDG_RUNTIME_DIR/agenix/firefox-master"
-cat "$XDG_RUNTIME_DIR/agenix/thunderbird-master"
+

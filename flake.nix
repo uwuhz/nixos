@@ -1,46 +1,52 @@
 {
-  description = "NixOS configuration with Niri and Home Manager";
-
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
 
     home-manager = {
       url = "git+https://gitee.com/mirrors/home-manager-nix.git?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    
+    nix-secrets = { 
+      url = "github:unnamed-systems/nix-secrets";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };       
+
+    luciole.url = "github:noctalia-dev/luciole";
 
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
-    agenix.url = "github:ryantm/agenix";   
-    agenix.inputs.nixpkgs.follows = "nixpkgs";    
-
-    luciole.url = "github:noctalia-dev/luciole";
+   
+    clash-verge = {
+      url = "github:zhouzhinian/clash-verge-nix";
+    };
   };
-
-  outputs = { nixpkgs, home-manager, noctalia, luciole, agenix, ... }: {
+  
+  outputs = { self, nixpkgs, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+
+      specialArgs = { inherit inputs; };
+
       modules = [
         ./configuration.nix
         ./hardware-configuration.nix
-        noctalia.nixosModules.default
-        home-manager.nixosModules.home-manager
-        agenix.nixosModules.default
 
+        inputs.noctalia.nixosModules.default
+        inputs.home-manager.nixosModules.home-manager
+        inputs.nix-secrets.nixosModules.default
+        inputs.clash-verge.nixosModules.default
+        
         {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            users.user = import ./home.nix;
-            sharedModules = [
-              noctalia.homeModules.default
-              luciole.homeModules.default
-              agenix.homeManagerModules.default
-            ];
-          };
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.sharedModules = [
+            inputs.noctalia.homeModules.default
+            inputs.luciole.homeModules.default
+          ];
+          home-manager.users.user = import ./home.nix;
         }
       ];
     };

@@ -6,11 +6,6 @@
   home.homeDirectory = "/home/user";
   home.stateVersion = "26.11";
 
-  age.identityPaths = [ "/home/user/.ssh/id_ed25519_age" ];
-
-  age.secrets."firefox-master".file = ./secrets/firefox-master.age;
-  age.secrets."thunderbird-master".file = ./secrets/thunderbird-master.age;
-
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
@@ -24,7 +19,7 @@
       "github.com" = {
         HostName = "github.com";
         User = "git";
-        IdentityFile = "~/.ssh/id_ed25519_age";
+        IdentityFile = [ "~/.ssh/id_ed25519_age" ];
         IdentitiesOnly = "yes";
       };
     };
@@ -288,8 +283,6 @@
   # ── 包列表 ────────────────────────────────────────
   home.packages = with pkgs; [
     xwayland-satellite
-    ragenix
-    pkgs.age    
     btop
     mousepad
     qq

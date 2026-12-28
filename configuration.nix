@@ -5,16 +5,22 @@
   users.users.user = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
-    hashedPasswordFile = config.age.secrets."user-password".path;
+    hashedPasswordFile = config.security.nix-secrets.secrets.user-password.path;
   };
 
-  age.identityPaths = [ "/home/user/.ssh/id_ed25519_age" ];
+  security.nix-secrets = {
+    enable = true;
+    storage = ./secrets;
+    identityPaths = [
+      "/home/user/.ssh/id_ed25519_age"
+    ];
 
-  age.secrets."user-password" = {
-    file = ./secrets/user-password.age;
-    owner = "root";
-    group = "root";
-    mode = "0400";
+    recipientAliases.user = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKwtBJ+bqlEiGPc0h0xDUIfijA6WSpQTZfBFbrg3dAq1" ;
+
+    secrets.user-password = {
+      neededForUsers = true;
+      recipients = [ "user" ];
+    };
   };
 
   zramSwap.enable = true;
@@ -30,6 +36,7 @@
     ];
     trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
     ];
   };
   nixpkgs.config.allowUnfree = true;
@@ -85,7 +92,13 @@
   networking = {
     hostName = "nixos";
     networkmanager.enable = true;
-    firewall.checkReversePath = "loose";
+    firewall = {
+      checkReversePath = "loose";
+      trustedInterfaces = [ "Mihomo" ];
+      extraReversePathFilterRules = ''
+        iifname { "Mihomo", "Meta" } accept comment "trusted clash tun interface"
+      '';   
+    };
   };
 
   # ── 音频 ──────────────────────────────────────────
@@ -128,7 +141,6 @@
 
   programs.niri = {
     enable = true;
-    useNautilus = false;
   };
 
   services.displayManager.noctalia-greeter = {
@@ -196,12 +208,13 @@
     dedicatedServer.openFirewall = false;
   };
 
-  programs.clash-verge = {
+  programs.clash-verge-rev = {
     enable = true;
-    serviceMode = true;
-    autoStart = false;
+    serviceMode = true;  # 启用服务模式，这是 TUN 模式和自动启动所必需的[reference:3]
+    tunMode = true;      # 如果需要 TUN 模式，则开启
+    autoStart = true;    # 可选：开机自动启动
   };
-
+  
   # ── 系统状态版本 ──────────────────────────────────
   system.stateVersion = "26.11";
 }

@@ -3,6 +3,4 @@ let
 in
 {
   "user-password.age".publicKeys = [ user ];
-  "firefox-master.age".publicKeys = [ user ];
-  "thunderbird-master.age".publicKeys = [ user ];
 }
