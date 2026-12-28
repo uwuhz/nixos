@@ -13,9 +13,14 @@
 
   programs.ssh = {
     enable = true;
+    enableDefaultConfig = false;
     settings = {
-      "*".IdentityFile = [ "~/.ssh/id_ed25519_age" ];
-    
+      "*" = {
+       AddKeysToAgent = "yes";
+       IdentityFile = [ "~/.ssh/id_ed25519_age" ];
+       IdentitiesOnly = "yes";
+      };
+
       "github.com" = {
         HostName = "github.com";
         User = "git";
@@ -61,7 +66,7 @@
   # ── 字体别名 ──────────────────────────────────────
   fonts.fontconfig.defaultFonts = {
     serif = [ "Noto Serif CJK SC" ];
-    sansSerif = [ "Noto Sans CJK SC" "JetBrainsMono Nerd Font" ];
+    sansSerif = [ "Noto Sans CJK SC" ];
     monospace = [ "JetBrainsMono Nerd Font" ];
     emoji = [ "Noto Color Emoji" ];
   };

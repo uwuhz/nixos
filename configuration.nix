@@ -102,9 +102,18 @@
   # ── 桌面：portal / keyring / 合成器 / 登录管理器 ──
   xdg.portal = {
     enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-gnome
+    ];
+
     config = {
       common.default = "gtk";
-      niri."org.freedesktop.impl.portal.FileChooser" = "gtk";
+      niri = {
+        default = [ "gnome" "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = "gtk";
+        "org.freedesktop.impl.portal.ScreenCast" = "gnome";
+      };
     };
   };
 
