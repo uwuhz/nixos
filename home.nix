@@ -45,16 +45,6 @@
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
       "inode/directory" = "dev.noctalia.luciole.desktop";
-      "video/mp4" = "mpv.desktop";
-      "video/x-matroska" = "mpv.desktop";
-      "video/webm" = "mpv.desktop";
-      "video/mpeg" = "mpv.desktop";
-      "video/quicktime" = "mpv.desktop";
-      "video/x-msvideo" = "mpv.desktop";
-      "video/x-flv" = "mpv.desktop";
-      "video/ogg" = "mpv.desktop";
-      "video/3gpp" = "mpv.desktop";
-      "video/x-ms-wmv" = "mpv.desktop";
     };
   };
 
@@ -150,7 +140,12 @@
   };
 
   # ── 桌面组件：Niri / Noctalia / Luciole / Kitty ───
-  xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
+  xdg.configFile."niri/config.kdl".source = pkgs.runCommand "niri-config-checked" {
+    nativeBuildInputs = [ pkgs.niri ];
+  } ''
+    niri validate --config ${./niri/config.kdl}
+    cp ${./niri/config.kdl} $out
+  '';
   
   programs.noctalia = {
     enable = true;
@@ -285,6 +280,7 @@
     xwayland-satellite
     gparted
     pkgs.unar
+    xarchiver
     btop
     mousepad
     qq
@@ -293,6 +289,6 @@
     telegram-desktop
     qbittorrent
     onlyoffice-desktopeditors
-    inputs.deepseek-harness.packages.${pkgs.stdenv.hostPlatform.system}.dsh-desktop
+    inputs.deepseek-harness.packages.${pkgs.system}.dsh-desktop-official
   ];
 }

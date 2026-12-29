@@ -24,37 +24,35 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
    
-    clash-verge = {
-      url = "github:zhouzhinian/clash-verge-nix";
-    };
+    clash-verge.url = "github:zhouzhinian/clash-verge-nix";
   };
   
-  outputs = { self, nixpkgs, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+  outputs = { nixpkgs, ... }@inputs:
+    let
       system = "x86_64-linux";
-
-      specialArgs = { inherit inputs; };
-
-      modules = [
-        ./configuration.nix
-        ./hardware-configuration.nix
-
-        inputs.noctalia.nixosModules.default
-        inputs.home-manager.nixosModules.home-manager
-        inputs.nix-secrets.nixosModules.default
-        inputs.clash-verge.nixosModules.default
-        
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.sharedModules = [
-            inputs.noctalia.homeModules.default
-            inputs.luciole.homeModules.default
-          ];
-          home-manager.users.user = import ./home.nix;
-        }
-      ];
+    in  
+    {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./configuration.nix
+          ./hardware-configuration.nix
+          inputs.noctalia.nixosModules.default
+          inputs.home-manager.nixosModules.home-manager
+          inputs.nix-secrets.nixosModules.default
+          inputs.clash-verge.nixosModules.default
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.sharedModules = [
+              inputs.noctalia.homeModules.default
+              inputs.luciole.homeModules.default
+            ];
+            home-manager.users.user = import ./home.nix;
+          }
+        ];
+      };
     };
-  };
 }

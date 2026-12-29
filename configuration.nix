@@ -30,13 +30,14 @@
     experimental-features = [ "nix-command" "flakes" ];
     substituters = [
       "https://mirrors.ustc.edu.cn/nix-channels/store"
-      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
       "https://cache.nixos.org"
       "https://noctalia.cachix.org"
+      "https://deepseek-harness-nix.cachix.org"
     ];
     trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA="
     ];
   };
   nixpkgs.config.allowUnfree = true;
@@ -78,7 +79,7 @@
     options = [ "defaults" "nofail" "x-gvfs-show" "noatime" ];
   };
   fileSystems."/mnt/data1" = {
-    device = "/dev/disk/by-uuid/05f970c5-9eda-48c6-b29a-38850eece9a8";
+    device = "/dev/disk/by-uuid/5947050b-9d67-456e-8e9a-bd21c747263a";
     fsType = "ext4";
     options = [ "defaults" "nofail" "x-gvfs-show" ];
   };
