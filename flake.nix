@@ -18,6 +18,11 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    deepseek-harness = {
+      url = "github:moraxyc/deepseek-harness.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
    
     clash-verge = {
       url = "github:zhouzhinian/clash-verge-nix";
@@ -42,6 +47,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit inputs; };
           home-manager.sharedModules = [
             inputs.noctalia.homeModules.default
             inputs.luciole.homeModules.default

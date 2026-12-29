@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   # ── 用户基础信息 ──────────────────────────────────
@@ -283,6 +283,8 @@
   # ── 包列表 ────────────────────────────────────────
   home.packages = with pkgs; [
     xwayland-satellite
+    gparted
+    pkgs.unar
     btop
     mousepad
     qq
@@ -291,5 +293,6 @@
     telegram-desktop
     qbittorrent
     onlyoffice-desktopeditors
+    inputs.deepseek-harness.packages.${pkgs.stdenv.hostPlatform.system}.dsh-desktop
   ];
 }

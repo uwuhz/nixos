@@ -19,21 +19,8 @@ nix-collect-garbage -d # 执行垃圾回收
 rm -rf ~/.local/share/Trash/files/*
 rm -rf ~/.local/share/Trash/info/*
 
-重装系统后恢复密钥
-1、mkdir -p ~/.ssh
-chmod 700 ~/.ssh
-2、cp /mnt/data2/ssh-backup/id_ed25519 \ #这里的data2视实际盘符而定
-   /mnt/data2/ssh-backup/id_ed25519.pub \
-   /mnt/data2/ssh-backup/known_hosts \
-   ~/.ssh/
-3、chmod 600 ~/.ssh/id_ed25519
-chmod 644 ~/.ssh/id_ed25519.pub
-chmod 600 ~/.ssh/known_hosts
-4、ls -la ~/.ssh/
-5、ssh -T git@github.com #首次可能需要输入私钥的 passphrase（口令）
-6、echo "$SSH_AUTH_SOCK"
-ssh-add -l #正常显示/run/user/1000/gcr/ssh
-7、git clone git@github.com:uwuhz/nixos.git ~/nixos #克隆NixOS配置仓库
+重装系统
+git clone git@github.com:uwuhz/nixos.git ~/nixos #克隆NixOS配置仓库
 
 steam移除不需要的游戏：
 帮助-客服-输入游戏名字，有移除选项
