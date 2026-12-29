@@ -45,6 +45,26 @@
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
       "inode/directory" = "dev.noctalia.luciole.desktop";
+      "video/mp4" = "mpv.desktop";
+      "video/x-matroska" = "mpv.desktop";          
+      "application/x-matroska" = "mpv.desktop";    
+      "video/webm" = "mpv.desktop";
+      "video/x-msvideo" = "mpv.desktop";           
+      "video/mpeg" = "mpv.desktop";
+      "video/quicktime" = "mpv.desktop";           
+      "video/x-flv" = "mpv.desktop";               
+      "video/ogg" = "mpv.desktop";
+      "video/3gpp" = "mpv.desktop";
+      "video/x-ms-wmv" = "mpv.desktop";
+      "application/zip" = "xarchiver.desktop";
+      "application/x-zip-compressed" = "xarchiver.desktop";
+      "application/x-rar" = "xarchiver.desktop";
+      "application/x-rar-compressed" = "xarchiver.desktop";
+      "application/x-7z-compressed" = "xarchiver.desktop";
+      "application/x-tar" = "xarchiver.desktop";
+      "application/gzip" = "xarchiver.desktop";
+      "application/x-bzip2" = "xarchiver.desktop";
+      "application/x-xz" = "xarchiver.desktop";
     };
   };
 
