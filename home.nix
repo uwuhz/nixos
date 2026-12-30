@@ -299,7 +299,7 @@
   home.packages = with pkgs; [
     xwayland-satellite
     gparted
-    pkgs.unar
+    unrar
     xarchiver
     btop
     mousepad
