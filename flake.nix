@@ -30,7 +30,7 @@
   outputs = { nixpkgs, ... }@inputs:
     let
       system = "x86_64-linux";
-    in  
+    in
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
