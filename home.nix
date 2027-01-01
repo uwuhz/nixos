@@ -309,6 +309,6 @@
     telegram-desktop
     qbittorrent
     onlyoffice-desktopeditors
-    inputs.deepseek-harness.packages.${pkgs.system}.dsh-desktop-official
+    inputs.deepseek-harness.packages.${pkgs.stdenv.hostPlatform.system}.dsh-desktop-official
   ];
 }
